@@ -1,0 +1,6 @@
+# Local development overrides for fast builds without ImageMagick
+imagemagick:
+  enabled: false
+
+jekyll-minifier:
+  exclude: ["*"]

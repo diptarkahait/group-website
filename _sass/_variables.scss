@@ -1,0 +1,99 @@
+/*******************************************************************************
+ * Variables used throughout the theme.
+ * Palette derived from Columbia University Visual Identity:
+ * https://visualidentity.columbia.edu/content/color
+ ******************************************************************************/
+
+@use "sass:color";
+
+// Official Columbia University Visual Identity palette
+$columbia-blue: #b9d9eb !default;        // Official Columbia Blue (PMS 290) — tints & dark accents
+$columbia-primary: #1d4f91 !default;     // Primary Blue (PMS 7686) — primary light-mode accent
+$columbia-navy: #003087 !default;        // Secondary Blue 1 — deep navy hover & anchors
+$columbia-bright: #0077c8 !default;      // Secondary Blue 2 — accessible mid-bright blue
+$columbia-sky: #6cace4 !default;         // Secondary Blue 3 — primary dark-mode accent
+$columbia-gold: #9a7209 !default;        // Columbia Crown Gold (AA contrast on white)
+$columbia-gold-dark: #e6bf55 !default;   // Columbia Crown Gold (AAA contrast on dark slate)
+$columbia-accent: #c75000 !default;      // Accent Color 1 — restrained warm accent (honors/badges)
+$columbia-accent-dark: #f08c4b !default; // Lifted warm accent for dark mode AA contrast
+
+// Columbia-derived light & dark blue neutral ramp (replacing stark black/white)
+$columbia-midnight: #071529 !default;    // Dark-mode canvas (deep Columbia twilight navy)
+$columbia-card-dark: #0d213d !default;   // Dark-mode elevated card
+$columbia-ink-blue: #0a2240 !default;    // Light-mode primary ink (midnight navy, never pure black)
+$columbia-heading-blue: #002868 !default; // Light-mode display headline navy
+$columbia-steel: #335072 !default;       // Light-mode secondary text (steel blue)
+$columbia-porcelain: #f3f8fc !default;   // Light-mode canvas (pale Columbia blue wash)
+$columbia-card-light: #fafdff !default;  // Light-mode elevated card
+$columbia-ice: #e1effa !default;         // Dark-mode primary text (ice blue, never stark white)
+$columbia-ice-bright: #f0f7fd !default;  // Dark-mode display headline ice
+$columbia-sky-muted: #96b7d6 !default;   // Dark-mode secondary text
+
+// Columbia Neutrals (kept for upstream token compatibility)
+$columbia-ink: $columbia-ink-blue !default;
+$columbia-gray: $columbia-steel !default;
+$columbia-silver: #c9dceb !default;
+$columbia-light: #e6f0f8 !default;
+
+// Standard theme palette tokens (required by upstream partials)
+$red-color: #dc2a2a !default;
+$red-color-dark: #9e1b1b !default;
+$orange-color: $columbia-accent !default;
+$blue-color: $columbia-bright !default;
+$blue-color-dark: $columbia-navy !default;
+$cyan-color: $columbia-sky !default;
+$light-cyan-color: $columbia-blue !default;
+$green-color: #228848 !default;
+$green-color-lime: #b7d12a !default;
+$green-color-dark: #196b38 !default;
+$green-color-light: #e4f4ea !default;
+$green-color-bright: #11d68b !default;
+$purple-color: $columbia-primary !default;
+$light-purple-color: $columbia-sky !default;
+$pink-color: #f92080 !default;
+$pink-color-light: #ffdddd !default;
+$yellow-color: #efcc00 !default;
+
+$grey-color: $columbia-steel !default;
+$grey-color-light: #dfecf6 !default;
+$grey-color-dark: $columbia-midnight !default;
+$grey-900: $columbia-card-dark !default;
+
+$white-color: $columbia-porcelain !default;
+$black-color: $columbia-ink-blue !default;
+
+// Code background tokens
+$code-bg-color-light: rgba($columbia-primary, 0.08) !default;
+$code-bg-color-dark: #112a4d !default;
+
+// Typography: Classic Avenir for warm, airy body copy & Avenir Next for crisp display/UI hierarchy
+// (Nunito Sans provides a geometric humanist web-font fallback on non-macOS systems)
+$font-family-sans: "Avenir", "Avenir Next", "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !default;
+$font-family-display: "Avenir Next", "Avenir", "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !default;
+$font-family-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !default;
+
+// Modular type scale
+$text-hero: 3.65rem !default;       // Home hero display title (Avenir Next Bold)
+$text-page-title: 2.5rem !default;  // Page H1 titles (Avenir Next Bold)
+$text-section: 1.62rem !default;    // Major section H2s (Avenir Next Bold)
+$text-subhead: 1.24rem !default;    // Card / subsection H3s (Avenir Next Demi Bold)
+$text-lede: 1.15rem !default;       // Hero lede & page descriptions (Avenir Book)
+$text-body: 0.99rem !default;       // Primary prose & news copy (Avenir Book)
+$text-meta: 0.91rem !default;       // Authors, journals, card blurbs (Avenir Book)
+$text-ui: 0.84rem !default;         // Chips, dates, metadata (Avenir Next Medium/Demi Bold)
+$text-micro: 0.75rem !default;      // Eyebrows, buttons, captions (Avenir Next Demi Bold)
+
+// Font awesome location
+$fa-font-path: "../webfonts";
+
+// Back To Top button config
+$back-to-top-z-index: 10;
+$back-to-top-bottom: 30px;
+$back-to-top-right: 30px;
+$back-to-top-diameter: 40px;
+$back-to-top-height: $back-to-top-diameter;
+$back-to-top-width: $back-to-top-diameter;
+
+// Content width tokens
+$max-content-width: 880px !default;
+$max-content-width-wide: 1120px !default;

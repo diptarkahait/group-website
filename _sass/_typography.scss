@@ -1,0 +1,251 @@
+/*******************************************************************************
+ * Typography styles: Avenir primary font stack, headings, links, tables
+ ******************************************************************************/
+
+@use "variables" as v;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: v.$font-family-sans;
+  font-size: 16px;
+  font-weight: 400 !important;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+p,
+li,
+td,
+th,
+.nav-link,
+.font-weight-light {
+  font-weight: 400 !important;
+}
+
+.navbar .navbar-nav .nav-item .nav-link {
+  font-family: v.$font-family-sans;
+  font-size: 0.95rem;
+  font-weight: 500 !important;
+  letter-spacing: 0.005em;
+  color: var(--global-text-color);
+  transition: color 0.15s ease;
+
+  &:hover,
+  &:focus {
+    color: var(--global-gold-color) !important;
+  }
+}
+
+.navbar .navbar-nav .nav-item.active > .nav-link {
+  font-family: v.$font-family-display;
+  font-weight: 600 !important;
+  color: var(--global-theme-color) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: v.$font-family-display;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--global-heading-color);
+}
+
+h1 {
+  font-size: v.$text-page-title;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+}
+
+h2 {
+  font-size: v.$text-section;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: v.$text-subhead;
+  font-weight: 600;
+}
+
+strong,
+b {
+  font-family: v.$font-family-display;
+  font-weight: 600;
+  color: var(--global-heading-color);
+}
+
+em {
+  font-family: v.$font-family-sans;
+  font-style: italic;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: v.$font-family-sans;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: v.$font-family-mono;
+}
+
+p,
+em,
+div,
+li,
+span,
+strong {
+  color: var(--global-text-color);
+}
+
+.post-header {
+  margin-bottom: 2.1rem;
+
+  .post-title {
+    font-size: v.$text-page-title;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+    color: var(--global-heading-color);
+    margin-bottom: 0.5rem;
+  }
+
+  .post-description {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: var(--global-text-color-muted);
+    margin-bottom: 0;
+  }
+}
+
+hr {
+  border-top: 1px solid var(--global-divider-color);
+}
+
+table:not(.table) {
+  td,
+  th {
+    font-size: 0.98rem;
+    padding: 0.5rem 1rem 0.5rem 0;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  th {
+    font-weight: 600;
+  }
+}
+
+a,
+table.table a {
+  color: var(--global-theme-color);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+
+  &:hover,
+  &:focus {
+    color: var(--global-gold-color);
+    text-decoration: underline;
+    text-decoration-color: var(--global-gold-color);
+  }
+}
+
+.table-dark {
+  background-color: transparent;
+  &.table-bordered {
+    border: 1px solid var(--global-divider-color) !important;
+  }
+}
+
+blockquote {
+  background: var(--global-surface-subtle);
+  border-left: 4px solid var(--global-theme-color);
+  border-radius: 0 6px 6px 0;
+  margin: 1.5em 0;
+  padding: 1rem 1.25rem;
+  font-size: 1.08rem;
+
+  p {
+    margin-bottom: 0;
+  }
+
+  &.block-tip {
+    border-color: var(--global-tip-block);
+    background-color: var(--global-tip-block-bg);
+
+    em,
+    li,
+    p,
+    strong {
+      color: var(--global-tip-block-text);
+    }
+
+    a,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--global-tip-block-title);
+    }
+  }
+
+  &.block-warning {
+    border-color: var(--global-warning-block);
+    background-color: var(--global-warning-block-bg);
+
+    em,
+    li,
+    p,
+    strong {
+      color: var(--global-warning-block-text);
+    }
+
+    a,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--global-warning-block-title);
+    }
+  }
+
+  &.block-danger {
+    border-color: var(--global-danger-block);
+    background-color: var(--global-danger-block-bg);
+
+    em,
+    li,
+    p,
+    strong {
+      color: var(--global-danger-block-text);
+    }
+
+    a,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--global-danger-block-title);
+    }
+  }
+}

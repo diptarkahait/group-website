@@ -1,0 +1,249 @@
+/*******************************************************************************
+ * Themes — Columbia University Visual Identity derived light & dark modes
+ ******************************************************************************/
+@use "variables" as v;
+@use "sass:color";
+
+:root {
+  color-scheme: light;
+  --global-bg-color: #{v.$columbia-porcelain};
+  --global-nav-bg: rgba(243, 248, 252, 0.92);
+  --global-code-bg-color: #{v.$code-bg-color-light};
+  --global-text-color: #{v.$columbia-ink-blue};
+  --global-heading-color: #{v.$columbia-heading-blue};
+  --global-text-color-light: #{v.$columbia-steel};
+  --global-text-color-muted: #{v.$columbia-steel};
+  --global-theme-color: #{v.$columbia-primary};
+  --global-hover-color: #{v.$columbia-navy};
+  --global-hover-text-color: #f4f9fd;
+  --global-accent-color: #{v.$columbia-bright};
+  --global-gold-color: #{v.$columbia-gold};
+  --global-gold-tint: rgba(154, 114, 9, 0.11);
+  --global-highlight-color: #{v.$columbia-accent};
+  --global-footer-bg-color: #e3eff8;
+  --global-footer-text-color: #{v.$columbia-steel};
+  --global-footer-link-color: #{v.$columbia-primary};
+  --global-distill-app-color: #{v.$columbia-steel};
+  --global-divider-color: rgba(0, 48, 135, 0.13);
+  --global-card-bg-color: #{v.$columbia-card-light};
+  --global-card-border: rgba(0, 48, 135, 0.14);
+  --global-hero-bg: #dbeaf6;
+  --global-surface-subtle: #e6f0f8;
+  --global-chip-bg: #dfeef9;
+  --global-chip-text: #0f3b73;
+  --global-badge-bg: #{v.$columbia-primary};
+  --global-badge-text: #f4f9fd;
+  --global-figure-canvas: #fcfeff;
+  --global-back-to-top-bg-color: rgba(0, 48, 135, 0.78);
+  --global-back-to-top-text-color: #f4f9fd;
+  --global-newsletter-bg-color: #{v.$columbia-card-light};
+  --global-newsletter-text-color: #{v.$columbia-ink-blue};
+
+  --global-tip-block: #228848;
+  --global-tip-block-bg: #e7f4ec;
+  --global-tip-block-text: #16552e;
+  --global-tip-block-title: #1e733e;
+  --global-warning-block: #c75000;
+  --global-warning-block-bg: #fdf1e8;
+  --global-warning-block-text: #7a3100;
+  --global-warning-block-title: #a84300;
+  --global-danger-block: #dc2a2a;
+  --global-danger-block-bg: #fcebeb;
+  --global-danger-block-text: #7f1c0d;
+  --global-danger-block-title: #b91c1c;
+
+  #light-toggle-system {
+    display: inline-block;
+  }
+
+  #light-toggle-dark {
+    display: none;
+  }
+
+  #light-toggle-light {
+    display: none;
+  }
+
+  .only-light {
+    display: block;
+  }
+
+  .only-dark {
+    display: none;
+  }
+
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+    bottom: v.$back-to-top-bottom;
+    right: v.$back-to-top-right;
+    height: v.$back-to-top-height;
+    width: v.$back-to-top-width;
+    z-index: v.$back-to-top-z-index;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --global-bg-color: #{v.$columbia-midnight};
+  --global-nav-bg: rgba(7, 21, 41, 0.92);
+  --global-code-bg-color: #{v.$code-bg-color-dark};
+  --global-text-color: #{v.$columbia-ice};
+  --global-heading-color: #{v.$columbia-ice-bright};
+  --global-text-color-light: #{v.$columbia-sky-muted};
+  --global-text-color-muted: #{v.$columbia-sky-muted};
+  --global-theme-color: #7ab8eb;
+  --global-hover-color: #{v.$columbia-blue};
+  --global-hover-text-color: #061426;
+  --global-accent-color: #{v.$columbia-blue};
+  --global-gold-color: #ecc65c;
+  --global-gold-tint: rgba(236, 198, 92, 0.16);
+  --global-highlight-color: #{v.$columbia-accent-dark};
+  --global-footer-bg-color: #051020;
+  --global-footer-text-color: #8eb0d1;
+  --global-footer-link-color: #7ab8eb;
+  --global-distill-app-color: #{v.$columbia-sky-muted};
+  --global-divider-color: rgba(185, 217, 235, 0.14);
+  --global-card-bg-color: #{v.$columbia-card-dark};
+  --global-card-border: rgba(185, 217, 235, 0.17);
+  --global-hero-bg: #051021;
+  --global-surface-subtle: #112a4d;
+  --global-chip-bg: #132e54;
+  --global-chip-text: #cde5f7;
+  --global-badge-bg: #7ab8eb;
+  --global-badge-text: #061426;
+  --global-figure-canvas: #f4f9fd;
+  --global-back-to-top-bg-color: rgba(122, 184, 235, 0.85);
+  --global-back-to-top-text-color: #061426;
+  --global-newsletter-bg-color: #{v.$columbia-card-dark};
+  --global-newsletter-text-color: #{v.$columbia-ice};
+
+  --global-tip-block: #42b983;
+  --global-tip-block-bg: #163726;
+  --global-tip-block-text: #beffe2;
+  --global-tip-block-title: #8be7be;
+  --global-warning-block: #f08c4b;
+  --global-warning-block-bg: #3d2412;
+  --global-warning-block-text: #ffdcc5;
+  --global-warning-block-title: #f5aa79;
+  --global-danger-block: #f87171;
+  --global-danger-block-bg: #451515;
+  --global-danger-block-text: #fecaca;
+  --global-danger-block-title: #fca5a5;
+
+  .only-light {
+    display: none;
+  }
+
+  .only-dark {
+    display: block;
+  }
+}
+
+html[data-theme-setting="dark"] {
+  #light-toggle-system {
+    display: none;
+  }
+
+  #light-toggle-dark {
+    display: inline-block;
+  }
+
+  #light-toggle-light {
+    display: none;
+  }
+
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+  }
+}
+
+html[data-theme-setting="light"] {
+  #light-toggle-system {
+    display: none;
+  }
+
+  #light-toggle-dark {
+    display: none;
+  }
+
+  #light-toggle-light {
+    display: inline-block;
+  }
+}
+
+.fa-half-sun-moon {
+  position: relative;
+  display: inline-block;
+
+  --fa-font: var(--fa-font-solid);
+  speak: none;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  width: 1em;
+  height: 1em;
+}
+
+.fa-half-sun-moon::before,
+.fa-half-sun-moon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: -0.5px;
+  bottom: -0.5px;
+  text-align: center;
+  line-height: 1em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  font: var(--fa-font);
+}
+
+/* Left half: MOON */
+.fa-half-sun-moon::before {
+  content: "\f111";
+  color: var(--global-text-color);
+  clip-path: polygon(0 0, calc(50% - 0.5px) 0, calc(50% - 0.5px) 100%, 0 100%);
+}
+
+/* Right half: SUN */
+.fa-half-sun-moon::after {
+  content: "\f185";
+  color: var(--global-text-color);
+  clip-path: polygon(calc(50% + 0.5px) 0, 100% 0, 100% 100%, calc(50% + 0.5px) 100%);
+  right: -1.5px;
+  transform: translateX(-1px);
+}
+
+#light-toggle:hover .fa-half-sun-moon::before,
+#light-toggle:hover .fa-half-sun-moon::after {
+  color: var(--global-gold-color);
+}
+
+// Command Palette (⌘K / ninja-keys) in Columbia Blue Light & Dark shades
+ninja-keys {
+  --ninja-font-family: #{v.$font-family-sans};
+  --ninja-accent-color: var(--global-theme-color);
+  --ninja-modal-background: var(--global-card-bg-color);
+  --ninja-text-color: var(--global-text-color);
+  --ninja-secondary-text-color: var(--global-text-color-muted);
+  --ninja-secondary-background-color: var(--global-surface-subtle);
+  --ninja-selected-background: var(--global-chip-bg);
+  --ninja-selected-text-color: var(--global-heading-color);
+  --ninja-group-text-color: var(--global-theme-color);
+  --ninja-placeholder-color: var(--global-text-color-muted);
+  --ninja-icon-color: var(--global-theme-color);
+  --ninja-footer-background: var(--global-surface-subtle);
+  --ninja-separate-border: 1px solid var(--global-divider-color);
+  --ninja-keys-text-color: var(--global-heading-color);
+  --ninja-overflow-background: rgba(7, 21, 41, 0.45);
+  --ninja-modal-shadow: 0 24px 60px rgba(0, 32, 78, 0.25);
+}
+
+html[data-theme="dark"] ninja-keys {
+  --ninja-overflow-background: rgba(3, 10, 22, 0.72);
+  --ninja-modal-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}

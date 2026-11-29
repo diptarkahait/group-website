@@ -1,9 +1,64 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
+# Venue badges — harmonized with Columbia University's palette
+"Science":
+  url: https://www.science.org/
+  color: "#003087"
 
-"PhysRev":
-  url: https://journals.aps.org/
+"PNAS":
+  url: https://www.pnas.org/
+  color: "#003087"
 
-"Vision":
-  color: "#009f36"
+"JACS":
+  url: https://pubs.acs.org/journal/jacsat
+  color: "#1D4F91"
+
+"Angew. Chem.":
+  url: https://onlinelibrary.wiley.com/journal/15213773
+  color: "#003087"
+
+"Chem. Sci.":
+  url: https://pubs.rsc.org/en/journals/journalissues/sc
+  color: "#1D4F91"
+
+"JCTC":
+  url: https://pubs.acs.org/journal/jctcce
+  color: "#1D4F91"
+
+"JPCL":
+  url: https://pubs.acs.org/journal/jpclcd
+  color: "#0077C8"
+
+"JCP":
+  url: https://pubs.aip.org/aip/jcp
+  color: "#1D4F91"
+
+"JPCA":
+  url: https://pubs.acs.org/journal/jpcafh
+  color: "#0077C8"
+
+"PCCP":
+  url: https://pubs.rsc.org/en/journals/journalissues/cp
+  color: "#0077C8"
+
+"PRX Quantum":
+  url: https://journals.aps.org/prxquantum/
+  color: "#003087"
+
+"ACS Catal.":
+  url: https://pubs.acs.org/journal/accacs
+  color: "#1D4F91"
+
+"Commun. Phys.":
+  url: https://www.nature.com/commsphys/
+  color: "#0077C8"
+
+"Organometallics":
+  url: https://pubs.acs.org/journal/orgnd7
+  color: "#53565A"
+
+"arXiv":
+  url: https://arxiv.org/
+  color: "#53565A"
+
+"ChemRxiv":
+  url: https://chemrxiv.org/
+  color: "#53565A"

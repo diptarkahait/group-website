@@ -1,0 +1,134 @@
+---
+layout: default
+---
+<div class="home">
+  <!-- Editorial Hero -->
+  <section class="hero full-bleed">
+    <div class="container-wide">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-eyebrow">Theoretical &amp; Computational Chemistry</div>
+          <h1 class="hero-name">{{ page.hero_title | default: 'Hait Group' }}</h1>
+          {% if page.subtitle %}
+            <p class="hero-titles">{{ page.subtitle }}</p>
+          {% endif %}
+          {% if page.tagline %}
+            <p class="hero-lede">{{ page.tagline }}</p>
+          {% endif %}
+          <div class="hero-actions">
+            <a class="btn-pill btn-pill-outline" href="{{ '/research/' | relative_url }}">Research</a>
+            <a class="btn-pill btn-pill-outline" href="{{ '/team/' | relative_url }}">Our Team</a>
+            <a class="btn-pill btn-pill-outline" href="{{ '/publications/' | relative_url }}">Publications</a>
+            <a class="btn-pill btn-pill-outline" href="{{ '/team/' | relative_url }}#join">Join Us</a>
+          </div>
+        </div>
+
+        {% if page.hero_image %}
+          <figure class="hero-visual">
+            <div class="hero-frame">
+              <img src="{{ page.hero_image | relative_url }}" alt="{{ page.hero_image_alt | default: 'Columbia University campus' }}">
+            </div>
+            {% if page.hero_image_caption %}
+              <figcaption class="hero-caption">{{ page.hero_image_caption }}</figcaption>
+            {% endif %}
+          </figure>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Areas -->
+  <section class="home-section" id="research">
+    <div class="section-header">
+      <h2 class="section-title"><a href="{{ '/research/' | relative_url }}">Research</a></h2>
+      <a class="section-link" href="{{ '/research/' | relative_url }}">Explore all areas &rarr;</a>
+    </div>
+    {% include research_grid.liquid %}
+  </section>
+
+  <!-- PI & Group Highlight -->
+  <section class="home-section" id="team">
+    <div class="section-header">
+      <h2 class="section-title"><a href="{{ '/team/' | relative_url }}">Team</a></h2>
+      <a class="section-link" href="{{ '/team/' | relative_url }}">Meet the group &rarr;</a>
+    </div>
+    {% assign pi = site.data.people.members | where: 'role', 'pi' | first %}
+    {% if pi %}
+      <div class="group-highlight">
+        <figure class="pi-portrait-figure">
+          <img
+            class="pi-portrait"
+            src="{{ pi.photo | prepend: '/assets/img/people/' | relative_url }}"
+            alt="Portrait of {{ pi.name }}"
+          >
+          <figcaption class="portrait-credit">Photo: Ann Hermes/Simons Foundation</figcaption>
+        </figure>
+        <div class="group-highlight-body">
+          <h3>{{ pi.name }}</h3>
+          <div class="pi-role">{{ pi.title }}</div>
+          <p>{{ pi.home_bio | default: pi.blurb }}</p>
+          <div class="group-highlight-actions">
+            <a class="btn-pill btn-pill-outline btn-pill-sm" href="{{ '/team/' | relative_url }}">Meet the Team</a>
+            <a class="btn-pill btn-pill-outline btn-pill-sm" href="{{ '/cv/' | relative_url }}">Curriculum Vitae</a>
+            <a class="btn-pill btn-pill-outline btn-pill-sm" href="{{ '/team/' | relative_url }}#join">Join the Group</a>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- Selected Publications -->
+  {% if page.selected_papers %}
+    <section class="home-section measure" id="publications">
+      <div class="section-header">
+        <h2 class="section-title"><a href="{{ '/publications/' | relative_url }}">Selected Publications</a></h2>
+        <a class="section-link" href="{{ '/publications/' | relative_url }}">All publications &rarr;</a>
+      </div>
+      <div class="pub-legend-inline">
+        <span><sup class="cofirst-mark">*</sup> Equal contribution</span>
+        <span><sup class="corr-mark"><i class="fa-regular fa-envelope"></i></sup> Corresponding author</span>
+      </div>
+      {% include selected_papers.liquid %}
+    </section>
+  {% endif %}
+
+  <!-- Latest News -->
+  {% if page.announcements and page.announcements.enabled and site.news.size > 0 %}
+    <section class="home-section measure" id="news">
+      <div class="section-header">
+        <h2 class="section-title"><a href="{{ '/news/' | relative_url }}">News</a></h2>
+        <a class="section-link" href="{{ '/news/' | relative_url }}">All news &rarr;</a>
+      </div>
+      {% include news.liquid limit=true %}
+    </section>
+  {% endif %}
+
+  <!-- Contact -->
+  <section class="home-section measure" id="contact">
+    <div class="section-header">
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Spatial Coordinates</h3>
+        <p>
+          609 Havemeyer Hall<br>
+          Department of Chemistry, Columbia University<br>
+          3000 Broadway, New York, NY 10027
+        </p>
+      </div>
+      <div class="contact-card">
+        <h3>Get in Touch</h3>
+        <p>
+          <a href="mailto:diptarka.hait@columbia.edu">diptarka.hait@columbia.edu</a>
+        </p>
+        <div class="contact-social-links">
+          <a href="https://scholar.google.com/citations?hl=en&user=R2WrGKMAAAAJ"><i class="ai ai-google-scholar"></i> Google Scholar</a>
+          <a href="https://www.chem.columbia.edu/content/diptarka-hait-0"><i class="fa-solid fa-building-columns"></i> Columbia</a>
+          <a href="https://www.simonsfoundation.org/people/diptarka-hait"><i class="fa-solid fa-atom"></i> Flatiron</a>
+          <a href="{{ '/assets/pdf/diptarka_hait_cv.pdf' | relative_url }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

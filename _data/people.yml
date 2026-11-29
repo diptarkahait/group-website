@@ -1,0 +1,53 @@
+# Group roster.
+# To add a new member, append an entry under `members` with one of the role keys below.
+# Photos go in assets/img/people/<filename>; omit `photo` to display an automatic initials avatar.
+
+roles:
+  - key: postdoc
+    title: Postdoctoral Researchers
+  - key: phd
+    title: Graduate Students
+  - key: masters
+    title: Master's Students
+  - key: undergrad
+    title: Undergraduate Researchers
+  - key: visitor
+    title: Visitors
+
+members:
+  - id: hait
+    name: Diptarka Hait
+    role: pi
+    title: Assistant Professor of Chemistry, Columbia University · Associate Research Scientist, Flatiron Institute
+    office: 609 Havemeyer Hall
+    email: diptarka.hait@columbia.edu
+    photo: diptarka_hait.jpg
+    home_bio: >
+      Dip is an Assistant Professor in the Department of Chemistry at Columbia University and an
+      Associate Research Scientist at the Initiative for Computational Catalysis at the Flatiron Institute.
+      He received his S.B. in chemistry and physics from MIT, his Ph.D. in chemistry from UC Berkeley,
+      and was a Stanford Science Fellow prior to starting the Hait Group at Columbia.
+    blurb: >
+      Dip is an Assistant Professor in the <a href="https://www.chem.columbia.edu/content/diptarka-hait-0">Department of Chemistry at Columbia University</a>,
+      and an Associate Research Scientist at the <a href="https://www.simonsfoundation.org/people/diptarka-hait">Initiative for Computational Catalysis at the Flatiron Institute</a>.
+      Dip obtained his S.B. degree in chemistry and physics from MIT (with Prof. Troy Van Voorhis) and received his Ph.D. in chemistry from UC Berkeley (with Prof. Martin Head-Gordon).
+      He was subsequently a <a href="https://stanfordsciencefellows.stanford.edu/people/diptarka-hait">Stanford Science Fellow</a> (hosted by Prof. Todd Martínez) before starting in his current role.
+    research: [excited-states, photocatalysis, nonlocal-correlation]
+    links:
+      email: diptarka.hait@columbia.edu
+      scholar: R2WrGKMAAAAJ
+      columbia: https://www.chem.columbia.edu/content/diptarka-hait-0
+      flatiron: https://www.simonsfoundation.org/people/diptarka-hait
+      profile: https://onlinelibrary.wiley.com/doi/epdf/10.1002/anie.202315385
+
+  # Example group member entry (uncomment and duplicate as the group grows):
+  # - id: jane-doe
+  #   name: Jane Doe
+  #   role: phd
+  #   title: PhD Student, Columbia Chemistry
+  #   photo: jane_doe.jpg
+  #   blurb: Orbital-optimized DFT for nonadiabatic dynamics.
+  #   research: [excited-states]
+  #   links:
+  #     email: jane.doe@columbia.edu
+  #     github: janedoe

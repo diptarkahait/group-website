@@ -1,0 +1,15 @@
+{%- assign areas = site.research | sort: 'order' -%}
+<div class="research-grid">
+  {% for area in areas %}
+    <a class="research-card" href="{{ '/research/' | relative_url }}#{{ area.slug }}">
+      <div class="research-card-img">
+        <img src="{{ area.img | relative_url }}" alt="{{ area.title }}" loading="lazy">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">{{ area.title }}</h3>
+        <p class="card-text">{{ area.summary }}</p>
+        <span class="card-more">Read more &rarr;</span>
+      </div>
+    </a>
+  {% endfor %}
+</div>

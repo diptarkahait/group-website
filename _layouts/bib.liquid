@@ -1,0 +1,191 @@
+---
+---
+{%- assign primary_url = null -%}
+{%- if entry.doi -%}
+  {%- assign primary_url = entry.doi | prepend: 'https://doi.org/' -%}
+{%- elsif entry.arxiv -%}
+  {%- assign primary_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' -%}
+{%- elsif entry.chemrxiv -%}
+  {%- assign primary_url = entry.chemrxiv -%}
+{%- elsif entry.html -%}
+  {%- assign primary_url = entry.html -%}
+{%- elsif entry.open_access -%}
+  {%- assign primary_url = entry.open_access -%}
+{%- endif -%}
+
+{%- assign corr_list = '' | split: ',' -%}
+{%- if entry.corresponding -%}
+  {%- assign corr_list = entry.corresponding | split: ',' -%}
+{%- endif -%}
+
+<div class="row pub-entry" data-keywords="{{ entry.keywords }}" data-year="{{ entry.year }}">
+  {% if site.enable_publication_thumbnails %}
+    <div class="col col-sm-2 pub-preview-col">
+      {%- if entry.preview -%}
+        <div class="pub-preview-frame">
+          <img
+            class="pub-preview-img"
+            src="{{ entry.preview | prepend: '/assets/img/' | relative_url }}"
+            alt="{{ entry.title | escape }}"
+            loading="lazy"
+            data-zoomable
+          >
+        </div>
+      {%- else -%}
+        <div class="pub-preview-frame pub-preview-placeholder" aria-hidden="true">
+          <span class="pub-placeholder-venue">{{ entry.abbr | default: entry.journal }}</span>
+          <span class="pub-placeholder-year">{{ entry.year }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+  {% endif %}
+
+  <!-- Entry bib key -->
+  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-10{% else %}col-sm-12{% endif %}">
+    <!-- Clickable Title (Columbia Gold on hover) -->
+    <div class="title">
+      {% if primary_url %}
+        <a class="pub-title-link" href="{{ primary_url }}">{{ entry.title }}</a>
+      {% else %}
+        {{ entry.title }}
+      {% endif %}
+    </div>
+
+    <!-- Authors with co-first (*) and corresponding (envelope) notation -->
+    <div class="author">
+      {% assign author_array_size = entry.author_array | size %}
+
+      {% assign author_array_limit = author_array_size %}
+      {% if site.max_author_limit and site.max_author_limit != '' and author_array_size > site.max_author_limit %}
+        {% assign author_array_limit = site.max_author_limit %}
+      {% endif %}
+
+      {%- for author in entry.author_array limit: author_array_limit -%}
+        {%- assign raw_last = author.last | strip -%}
+        {%- if raw_last == 'others' -%}
+          &nbsp;<em>et al.</em>
+          {%- continue -%}
+        {%- endif -%}
+
+        {%- assign author_is_self = false -%}
+        {%- assign author_is_corr = false -%}
+        {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^#]', '' | strip -%}
+        {%- assign author_first_clean = author.first | regex_replace: '[*∗†‡§¶‖&^#]', '' | strip -%}
+        {%- assign author_last_norm = author_last_name | downcase | replace: 'í', 'i' | replace: 'á', 'a' | replace: 'é', 'e' | replace: 'ó', 'o' | replace: 'ú', 'u' | replace: 'ö', 'o' | replace: 'ü', 'u' | replace: 'à', 'a' | replace: 'ø', 'o' | replace: 'ß', 'ss' -%}
+        {%- assign author_has_star = false -%}
+        {%- if author.first contains '*' or author.last contains '*' -%}
+          {%- assign author_has_star = true -%}
+        {%- endif -%}
+        {%- if author.first contains '#' or author.last contains '#' -%}
+          {%- assign author_is_corr = true -%}
+        {%- endif -%}
+        {%- for corr_item in corr_list -%}
+          {%- assign corr_norm = corr_item | strip | downcase | replace: 'í', 'i' | replace: 'á', 'a' | replace: 'é', 'e' | replace: 'ó', 'o' | replace: 'ú', 'u' | replace: 'ö', 'o' | replace: 'ü', 'u' | replace: 'à', 'a' | replace: 'ø', 'o' | replace: 'ß', 'ss' -%}
+          {%- if corr_norm != '' and author_last_norm == corr_norm -%}
+            {%- assign author_is_corr = true -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- capture author_markers -%}
+          {%- if author_has_star -%}<sup class="cofirst-mark" title="Equal contribution" aria-label="Equal contribution">*</sup>{%- endif -%}
+          {%- if author_is_corr -%}<sup class="corr-mark" title="Corresponding author" aria-label="Corresponding author"><i class="fa-regular fa-envelope"></i></sup>{%- endif -%}
+        {%- endcapture -%}
+
+        {%- if site.scholar.last_name contains author_last_name -%}
+          {%- if site.scholar.first_name contains author_first_clean -%}
+            {%- assign author_is_self = true -%}
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if forloop.length > 1 -%}
+          {%- if forloop.first == false -%}
+            {%- if forloop.length > 2 %}, {% elsif forloop.length == 2 %} {% endif -%}
+          {%- endif -%}
+          {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%}
+        {%- endif -%}
+        {%- if author_is_self -%}
+          <em>{{- author_first_clean }} {{ author_last_name -}}</em>{{- author_markers -}}
+        {%- else -%}
+          {{- author_first_clean }} {{ author_last_name -}}{{- author_markers -}}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Journal, volume, pages, year -->
+    {% if entry.type == 'article' %}
+      {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
+    {% else %}
+      {% capture entrytype %}{% endcapture %}
+    {% endif %}
+    {% assign entryvol = '' %}
+    {% if entry.volume %}
+      {% capture entryvol %} <strong>{{ entry.volume }}</strong>{% if entry.pages %}, {{ entry.pages }}{% endif %}{% endcapture %}
+    {% endif %}
+    {% assign entryyear = '' %}
+    {% if entry.year %}
+      {% capture entryyear %} ({{ entry.year }}){% endcapture %}
+    {% endif %}
+    <div class="periodical">
+      {{ entrytype }}{{ entryvol }}{{ entryyear }}
+    </div>
+    {% if entry.award %}
+      <div class="pub-honor">{{ entry.award | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+    {% endif %}
+    {% if entry.note %}
+      <div class="pub-note">{{ entry.note | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+    {% endif %}
+
+    <!-- Links & Topic Tags -->
+    <div class="links">
+      {% if entry.doi %}
+        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      {% endif %}
+      {% if entry.arxiv %}
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+      {% endif %}
+      {% if entry.chemrxiv %}
+        <a href="{{ entry.chemrxiv }}" class="btn btn-sm z-depth-0" role="button">ChemRxiv</a>
+      {% endif %}
+      {% if entry.open_access %}
+        {%- assign oa_label = 'Open Access' -%}
+        {%- if entry.open_access contains 'pmc.ncbi.nlm.nih.gov' or entry.open_access contains '/pmc/' -%}
+          {%- assign oa_label = 'PMC' -%}
+        {%- elsif entry.open_access contains 'escholarship.org' -%}
+          {%- assign oa_label = 'eScholarship' -%}
+        {%- elsif entry.open_access contains 'hdl.handle.net/1721.1' -%}
+          {%- assign oa_label = 'MIT DSpace' -%}
+        {%- elsif entry.open_access contains 'osti.gov' -%}
+          {%- assign oa_label = 'OSTI' -%}
+        {%- endif -%}
+        <a href="{{ entry.open_access }}" class="btn btn-sm z-depth-0" role="button">{{ oa_label }}</a>
+      {% endif %}
+      {% if entry.html %}
+        <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">Paper</a>
+      {% endif %}
+      {% if entry.code %}
+        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
+      {% endif %}
+      {% if entry.pdf %}
+        <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
+      {% endif %}
+      {% if entry.keywords %}
+        {% assign kws = entry.keywords | split: ',' %}
+        <span class="pub-topic-tags">
+          {% for kw in kws %}
+            {% assign kw_slug = kw | strip %}
+            {% case kw_slug %}
+              {% when 'wavefunction-theory' %}{% assign kw_label = 'Wavefunction Theory' %}
+              {% when 'dft' %}{% assign kw_label = 'DFT' %}
+              {% when 'excited-state' %}{% assign kw_label = 'Excited State' %}
+              {% when 'quantum-computing' %}{% assign kw_label = 'Quantum Computing' %}
+              {% when 'machine-learning' %}{% assign kw_label = 'Machine Learning' %}
+              {% when 'synthetic-chemistry' %}{% assign kw_label = 'Synthetic Chemistry' %}
+              {% else %}{% assign kw_label = kw_slug %}
+            {% endcase %}
+            <span class="pub-topic-pill">{{ kw_label }}</span>
+          {% endfor %}
+        </span>
+      {% endif %}
+    </div>
+  </div>
+</div>

@@ -1,189 +1,113 @@
-cv:
-  name: Albert Einstein
-  label: Scientist
-  email: einstein@example.com
-  location: Princeton, NJ
-  image: ""
-  summary: A German-born theoretical physicist, widely ranked among the greatest and most influential scientists of all time
+# Concise executive summary displayed on /cv/.
+# Full CV (including invited talks, publications, mentorship, and professional service)
+# is available via the downloadable PDF in assets/pdf/diptarka_hait_cv.pdf.
 
-  social_networks:
-    - network: X
-      username: AlbertEinstein
-    - network: GitHub
-      username: example
-    - network: LinkedIn
-      username: example
+appointments:
+  - period: "2025–Present"
+    role: Assistant Professor
+    institution: Department of Chemistry, Columbia University
+    location: New York, NY
+    url: https://www.chem.columbia.edu/content/diptarka-hait-0
 
-  address:
-    street: 2712 Broadway St
-    city: San Francisco
-    region: California
-    postalCode: CA 94115
-    countryCode: US
+  - period: "2025–Present"
+    role: Associate Research Scientist
+    institution: Initiative for Computational Catalysis, Flatiron Institute
+    location: New York, NY
+    url: https://www.simonsfoundation.org/people/diptarka-hait
 
-  sections:
-    Education:
-      - institution: University of Zurich
-        location: Zurich, Switzerland
-        url: https://www.uzh.ch/
-        area: Physics
-        studyType: PhD
-        start_date: 1900
-        end_date: 1905
-        score: ""
-        courses: "Theory of Relativity"
-        highlights:
-          - Description 1.
-          - Description 2.
+  - period: "2022–2025"
+    role: Stanford Science Fellow
+    institution: Stanford University
+    location: Stanford, CA
+    url: https://stanfordsciencefellows.stanford.edu/people/diptarka-hait
+    detail: "Host: Professor Todd Martínez"
 
-      - institution: Eidgenössische Technische Hochschule
-        location: Zurich, Switzerland
-        area: Physics
-        studyType: Federal teaching diploma
-        start_date: 1896
-        end_date: 1900
-        highlights:
-          - Description 1.
-          - Description 2.
+education:
+  - period: "2016–2022"
+    degree: Ph.D. in Chemistry
+    institution: University of California, Berkeley
+    location: Berkeley, CA
+    advisor: Professor Martin Head-Gordon
+    thesis_title: A Density Functional Odyssey Beyond Ground State Energies
+    thesis_url: https://www.proquest.com/pqdtglobal/docview/2720945618
 
-    Experience:
-      - company: Institute for Advanced Study, Princeton University
-        position: Professor of Theoretical Physics
-        location: Princeton University, NJ
-        start_date: 1933
-        end_date: 1955
-        summary: Teaching at Palmer Physical Laboratory (now 302 Frist Campus Center). While not a professor at Princeton, I associated with the physics professors and continued to give lectures on campus.
-        highlights:
-          - Relativity
-          - Description 2.
+  - period: "2012–2016"
+    degree: S.B. in Chemistry and Physics
+    institution: Massachusetts Institute of Technology
+    location: Cambridge, MA
+    advisor: Professor Troy Van Voorhis
+    thesis_title: Theoretical Studies on the Properties and Dynamics of Electronic Excited States
+    thesis_url: https://dspace.mit.edu/bitstream/handle/1721.1/105054/959715547-MIT.pdf?sequence=1&isAllowed=y
 
-      - company: California Institute of Technology
-        position: Visiting Professor
-        location: Pasadena, California, US
-        start_date: 1933
-        end_date: 1933
-        highlights:
-          - Description 1.
-          - Description 2.
+awards:
+  - year: "2022–2025"
+    title: Stanford Science Fellow
+    awarder: Stanford University
+    detail: Postdoctoral fellowship
+    url: https://stanfordsciencefellows.stanford.edu/people/diptarka-hait
 
-      - company: Kaiser Wilhelm Institute for Physics
-        position: Director
-        location: Berlin, Germany
-        start_date: 1917
-        end_date: 1933
+  - year: "2023"
+    title: Young Investigator Award
+    awarder: ACS Division of Physical Chemistry
+    url: http://phys-acs.org/2023-young-investigator-award-winners-announced/
 
-      - company: Karl-Ferdinand University
-        position: Professor of Theoretical Physics
-        location: Prague, Czechoslovakia
-        start_date: 1911
-        end_date: 1917
+  - year: "2023"
+    title: Nick Besley Award
+    awarder: Q-Chem Corporation
+    detail: For excellence in computational spectroscopy
+    url: https://www.q-chem.com/webinars/68/
 
-      - company: University of Zurich
-        position: Associate Professor of Theoretical Physics
-        location: Zurich, Switzerland
-        start_date: 1909
-        end_date: 1911
+  - year: "2022"
+    title: Pimentel Research Award
+    awarder: UC Berkeley
+    detail: Most outstanding physical chemistry Ph.D.
 
-    Volunteer:
-      - company: People's Climate March
-        position: Lead Organizer
-        location: Zurich, Switzerland
-        start_date: 2014-04-01
-        end_date: 2015-07-01
-        summary: Lead organizer for the New York City branch of the People's Climate March, the largest climate march in history.
-        highlights:
-          - "Awarded 'Climate Hero' award by Greenpeace for my efforts organizing the march."
-          - "Men of the year 2014 by Time magazine"
+  - year: "2022"
+    title: IBM–Zerner Graduate Student Award
+    awarder: 61st Sanibel Symposium
+    url: https://sanibelsymposium.qtp.ufl.edu/awards-poster-sizes/winners/
 
-    Awards:
-      - title: Nobel Prize in Physics
-        authors:
-          - "Royal Swedish Academy of Sciences"
-        date: 1921-11-01
-        awarder: Royal Swedish Academy of Sciences
-        url: https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/
-        summary: The Nobel Prizes are five separate prizes that, according to Alfred Nobel's will of 1895, are awarded to 'those who, during the preceding year, have conferred the greatest benefit to humankind.'
+  - year: "2019"
+    title: CCG Graduate Research Excellence Award
+    awarder: ACS Division of Computers in Chemistry
+    url: https://www.acs-comp.org/awards/chemical-computing-group-excellence-award
 
-      - title: Max Planck Medal
-        authors:
-          - "German Physical Society"
-        date: 2029
-        awarder: German Physical Society
-        summary: Awarded for outstanding scientific achievement
+  - year: "2016–2018"
+    title: Berkeley Fellowship
+    awarder: UC Berkeley
+    detail: Graduate studies fellowship
 
-    Publications:
-      - title: Zur Elektrodynamik bewegter Körper
-        authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1905-06-30
-        url: https://en.wikisource.org/wiki/Translation:On_the_Electrodynamics_of_Moving_Bodies
-        summary: It concerned an interpretation of the Michelson–Morley experiment and the properties of light and time. Special relativity incorporates the principle that the speed of light is the same for all inertial observers regardless of the state of motion of the source.
+  - year: "2016"
+    title: Alpha Chi Sigma Award
+    awarder: MIT Chemistry
+    detail: Outstanding scholarship, research, and service
+    url: https://dspace.mit.edu/bitstream/handle/1721.1/160537/2016_annualreport_06_03.pdf
 
-      - title: Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt
-        authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1905-03-18
-        url: https://de.wikisource.org/wiki/Über_einen_die_Erzeugung_und_Verwandlung_des_Lichtes_betreffenden_heuristischen_Gesichtspunkt
-        summary: In the second paper, he applied the quantum theory to light to explain the photoelectric effect. In particular, he used the idea of light quanta (photons) to explain experimental results, but stressed the importance of the experimental results. The importance of his work on the photoelectric effect earned him the Nobel Prize in Physics in 1921.
+  - year: "2016"
+    title: F.D. Greene Teaching Award
+    awarder: MIT Chemistry
+    url: https://dspace.mit.edu/bitstream/handle/1721.1/160537/2016_annualreport_06_03.pdf
 
-      - title: Die Grundlage der allgemeinen Relativitätstheorie
-        authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1916-03-20
-        url: https://de.wikisource.org/wiki/Die_Grundlage_der_allgemeinen_Relativitätstheorie
-        summary: The publication of the theory of general relativity made him internationally famous. He was professor of physics at the universities of Zurich (1909–1911) and Prague (1911–1912), before he returned to ETH Zurich (1912–1914).
+  - year: "2016"
+    title: Phi Beta Kappa
+    awarder: Xi Chapter of Massachusetts
+    url: https://dspace.mit.edu/bitstream/handle/1721.1/160537/2016_annualreport_06_03.pdf
 
-    Skills:
-      - name: Physics
-        level: Master
-        icon: fa-solid fa-hashtag
-        keywords: "Quantum Mechanics, Quantum Computing, Quantum Information, Quantum Cryptography, Quantum Communication, Quantum Teleportation"
+  - year: "2012–2016"
+    title: James R. Killian, Jr. (1926) Scholarship
+    awarder: MIT
+    detail: Undergraduate studies scholarship
 
-    Languages:
-      - name: German
-        summary: "Native speaker"
+  - year: "2010–2012"
+    title: International Chemistry Olympiad
+    awarder: IChO
+    detail: Gold medalist (2×), Silver medalist (1×)
+    url: http://www.icho-official.org/results/country_info.php?country=India
 
-      - name: English
-        summary: "Fluent"
-
-    Interests:
-      - name: Physics
-        icon: fa-solid fa-tag
-        keywords: "Quantum Mechanics, Quantum Computing, Quantum Information, Quantum Cryptography, Quantum Communication, Quantum Teleportation"
-
-    Certificates:
-      - name: Machine Learning
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-location-dot
-
-      - name: Quantum Computing
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-tag
-
-      - name: Quantum Information
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-envelope
-
-    Projects:
-      - name: Quantum Computing
-        summary: Quantum computing is the use of quantum-mechanical phenomena such as superposition and entanglement to perform computation. Computers that perform quantum computations are known as quantum computers.
-        highlights:
-          - Quantum Teleportation
-          - Quantum Cryptography
-        start_date: 2018-01-01
-        end_date: 2018-01-01
-
-    References:
-      - name: Professor John Doe
-        icon: fa-solid fa-laptop
-        reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.
-
-      - name: Professor Jane Smith
-        icon: fa-solid fa-thumbtack
-        reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.
+teaching:
+  - institution: Stanford University
+    summary: Guest lecturer for Chem 261 (Computational Chemistry, graduate level).
+  - institution: UC Berkeley
+    summary: Graduate Student Instructor for Chem 295 (Computational Quantum Chemistry, graduate level), Chem 120B (Physical Chemistry II), and Chem 4A (General Chemistry for chemistry majors).
+  - institution: MIT
+    summary: Teaching Assistant for 10.637 (Quantum Chemical Simulations, graduate level) and 5.61 (Physical Chemistry I).

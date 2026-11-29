@@ -1,0 +1,15 @@
+{%- assign variant = include.variant | default: 'md' -%}
+{%- assign person = include.person -%}
+{%- if person.photo and person.photo != '' -%}
+  <img
+    class="avatar avatar-{{ variant }}"
+    src="{{ person.photo | prepend: '/assets/img/people/' | relative_url }}"
+    alt="{{ person.name }}"
+    loading="lazy"
+  >
+{%- else -%}
+  {%- assign parts = person.name | split: ' ' -%}
+  {%- assign first_char = parts.first | slice: 0, 1 -%}
+  {%- assign last_char = parts.last | slice: 0, 1 -%}
+  <span class="avatar avatar-{{ variant }}" aria-label="{{ person.name }}">{{ first_char }}{{ last_char }}</span>
+{%- endif -%}

@@ -1,0 +1,24 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container-wide">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="{{ '/assets/img/hait_logo.png' | relative_url }}" alt="Hait Group crest">
+        <div>
+          <strong>Hait Group</strong> &middot; 609 Havemeyer Hall, Columbia University, New York, NY 10027
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.chem.columbia.edu/content/diptarka-hait-0">Columbia Chemistry</a>
+        <a href="https://www.simonsfoundation.org/people/diptarka-hait">Flatiron ICC</a>
+        <a href="https://scholar.google.com/citations?hl=en&user=R2WrGKMAAAAJ">Google Scholar</a>
+        <a href="mailto:diptarka.hait@columbia.edu">Email</a>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; {{ site.time | date: '%Y' }} Hait Group. {{ site.footer_text }}</span>
+        {% if site.last_updated %}
+          <span>Last updated {{ 'now' | date: '%B %Y' }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</footer>
