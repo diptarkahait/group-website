@@ -82,7 +82,7 @@ layout: default
 
   <!-- Selected Publications -->
   {% if page.selected_papers %}
-    <section class="home-section measure" id="publications">
+    <section class="home-section" id="publications">
       <div class="section-header">
         <h2 class="section-title"><a href="{{ '/publications/' | relative_url }}">Selected Publications</a></h2>
         <a class="section-link" href="{{ '/publications/' | relative_url }}">All publications &rarr;</a>
@@ -94,7 +94,7 @@ layout: default
 
   <!-- Latest News -->
   {% if page.announcements and page.announcements.enabled and site.news.size > 0 %}
-    <section class="home-section measure" id="news">
+    <section class="home-section" id="news">
       <div class="section-header">
         <h2 class="section-title"><a href="{{ '/news/' | relative_url }}">News</a></h2>
         <a class="section-link" href="{{ '/news/' | relative_url }}">All news &rarr;</a>
@@ -104,7 +104,7 @@ layout: default
   {% endif %}
 
   <!-- Contact -->
-  <section class="home-section measure" id="contact">
+  <section class="home-section" id="contact">
     <div class="section-header">
       <h2 class="section-title">Contact</h2>
     </div>
