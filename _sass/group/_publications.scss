@@ -132,16 +132,26 @@
   }
 }
 
+.pub-page-header {
+  margin-bottom: 1.15rem;
+
+  .post-title {
+    margin-bottom: 0;
+  }
+}
+
 // Left sticky vertical Topics panel ------------------------------------------
 
 .pub-topics-rail {
   position: sticky;
   top: 88px;
+  margin-top: 4.15rem;
   padding-right: 1rem;
   border-right: 1px solid var(--global-divider-color);
 
   @media (max-width: 1080px) {
     position: static;
+    margin-top: 0;
     grid-column: 1 / -1;
     padding-right: 0;
     padding-bottom: 0.85rem;
@@ -230,6 +240,7 @@
 .pub-year-rail {
   position: sticky;
   top: 88px;
+  margin-top: 4.15rem;
 
   .pub-rail-heading {
     padding-left: 0.78rem;
@@ -237,6 +248,7 @@
 
   @media (max-width: 780px) {
     position: static;
+    margin-top: 0;
     order: -1;
 
     .pub-rail-heading {
