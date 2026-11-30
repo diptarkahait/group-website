@@ -1,8 +1,16 @@
+{%- assign s = site.data.site -%}
 {%- if include.variant == 'publications' -%}
-  <div class="pub-legend-strip">
-    <span><em class="legend-self">D. Hait</em> Group PI</span>
-    <span><sup class="cofirst-mark">*</sup> Equal contribution</span>
-    <span><sup class="corr-mark"><i class="fa-regular fa-envelope"></i></sup> Corresponding author</span>
+  <div class="pub-legend-header">
+    <div class="pub-legend-row">
+      <div class="pub-legend-items">
+        <span><sup class="cofirst-mark">*</sup> Equal contribution</span>
+        <span><sup class="corr-mark"><i class="fa-regular fa-envelope"></i></sup> Corresponding author</span>
+      </div>
+      <a class="pub-scholar-link" href="{{ s.links.scholar_by_date }}">
+        <i class="ai ai-google-scholar"></i> Google Scholar
+      </a>
+    </div>
+    <p class="pub-oa-note">Preprints or open-access manuscripts are linked alongside publisher DOIs where available.</p>
   </div>
 {%- else -%}
   <div class="pub-legend-inline">

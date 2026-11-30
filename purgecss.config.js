@@ -24,6 +24,7 @@ module.exports = {
     "medium-zoom-overlay",
     "medium-zoom-image--opened",
     "pub-hidden",
+    "is-empty",
     "active",
     "open",
   ],

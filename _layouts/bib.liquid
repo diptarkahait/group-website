@@ -25,7 +25,7 @@
         <div class="pub-preview-frame">
           <img
             class="pub-preview-img"
-            src="{{ entry.preview | prepend: '/assets/img/' | relative_url }}"
+            src="{{ entry.preview | prepend: '/assets/img/' | relative_url | bust_file_cache }}"
             alt="{{ entry.title | escape }}"
             loading="lazy"
             data-zoomable

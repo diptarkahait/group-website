@@ -6,22 +6,6 @@ nav: true
 nav_order: 3
 wide: true
 ---
-{%- assign s = site.data.site -%}
-
-<div class="pub-controls">
-  <div class="pub-filter" role="group" aria-label="Filter publications by category">
-    <button type="button" class="chip active" data-topic="all">All</button>
-    {% for topic in site.data.publications.topics %}
-      <button type="button" class="chip" data-topic="{{ topic.slug }}">{{ topic.label }}</button>
-    {% endfor %}
-  </div>
-  <div class="pub-search-row">
-    {% include bib_search.liquid %}
-    <a class="pub-scholar-link" href="{{ s.links.scholar_by_date }}">
-      <i class="ai ai-google-scholar"></i> Google Scholar
-    </a>
-  </div>
-</div>
 
 <div class="pub-layout">
   <div class="pub-main">
@@ -30,8 +14,30 @@ wide: true
       {% bibliography %}
     </div>
   </div>
-  <aside class="pub-year-rail" aria-label="Jump to publication year">
-    <nav class="pub-year-jump"></nav>
+
+  <aside class="pub-sidebar" aria-label="Filter publications">
+    <div class="pub-sidebar-section">
+      <div class="pub-sidebar-heading">
+        <span>Topics</span>
+        <button type="button" class="pub-clear-btn pub-hidden" data-clear="topic">Clear</button>
+      </div>
+      <div class="pub-filter" role="group" aria-label="Filter publications by topic">
+        {% for topic in site.data.publications.topics %}
+          <button type="button" class="pub-side-btn" data-topic="{{ topic.slug }}">
+            <span class="pub-side-label">{{ topic.label }}</span>
+            <span class="pub-side-count"></span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="pub-sidebar-section">
+      <div class="pub-sidebar-heading">
+        <span>Year</span>
+        <button type="button" class="pub-clear-btn pub-hidden" data-clear="year">Clear</button>
+      </div>
+      <div class="pub-year-filter" role="group" aria-label="Filter publications by year"></div>
+    </div>
   </aside>
 </div>
 
