@@ -35,4 +35,4 @@ wide: true
   </aside>
 </div>
 
-<script defer src="{{ '/assets/js/pub_filter.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/pub_filter.js' | relative_url | bust_file_cache }}"></script>
