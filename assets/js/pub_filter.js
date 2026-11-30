@@ -22,15 +22,25 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // 2. Build quick year-jump strip from h2.bibliography headings
+  // 2. Build vertical year-jump rail from h2.bibliography headings
   var yearLinks = {};
+  var activeYear = null;
+
+  function setActiveYear(yr) {
+    if (!yr || activeYear === yr) return;
+    activeYear = yr;
+    Object.keys(yearLinks).forEach(function (k) {
+      yearLinks[k].classList.toggle("active", k === yr);
+    });
+  }
+
   if (yearJumpNav && yearGroups.length > 1) {
     var label = document.createElement("span");
     label.className = "pub-year-label";
-    label.textContent = "Jump to year:";
+    label.textContent = "Year";
     yearJumpNav.appendChild(label);
 
-    yearGroups.forEach(function (heading) {
+    yearGroups.forEach(function (heading, idx) {
       var yr = (heading.textContent || "").trim();
       if (!yr) return;
       heading.id = "year-" + yr;
@@ -40,11 +50,31 @@ document.addEventListener("DOMContentLoaded", function () {
       btn.className = "pub-year-link";
       btn.textContent = yr;
       btn.addEventListener("click", function () {
+        setActiveYear(yr);
         heading.scrollIntoView({ behavior: "smooth", block: "start" });
       });
       yearJumpNav.appendChild(btn);
       yearLinks[yr] = btn;
+      if (idx === 0) setActiveYear(yr);
     });
+
+    // Track scroll position to highlight the current year in the vertical rail
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var yr = (entry.target.textContent || "").trim();
+              if (yr) setActiveYear(yr);
+            }
+          });
+        },
+        { rootMargin: "-84px 0px -70% 0px", threshold: 0 }
+      );
+      yearGroups.forEach(function (heading) {
+        observer.observe(heading);
+      });
+    }
   }
 
   function itemTopics(li) {
@@ -52,16 +82,21 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!row) return [];
     return (row.getAttribute("data-keywords") || "")
       .split(",")
-      .map(function (s) { return s.trim().toLowerCase(); })
+      .map(function (s) {
+        return s.trim().toLowerCase();
+      })
       .filter(Boolean);
   }
 
   // 3. Append accurate counts to each filter chip
   chips.forEach(function (chip) {
     var topic = chip.getAttribute("data-topic");
-    var count = topic === "all"
-      ? items.length
-      : items.filter(function (li) { return itemTopics(li).indexOf(topic) !== -1; }).length;
+    var count =
+      topic === "all"
+        ? items.length
+        : items.filter(function (li) {
+            return itemTopics(li).indexOf(topic) !== -1;
+          }).length;
     var badge = document.createElement("span");
     badge.className = "chip-count";
     badge.textContent = count;
@@ -78,6 +113,7 @@ document.addEventListener("DOMContentLoaded", function () {
       li.classList.toggle("pub-hidden", !show);
     });
 
+    var firstVisibleYear = null;
     yearGroups.forEach(function (heading) {
       var yr = (heading.textContent || "").trim();
       var list = heading.nextElementSibling;
@@ -88,7 +124,11 @@ document.addEventListener("DOMContentLoaded", function () {
       if (yearLinks[yr]) {
         yearLinks[yr].classList.toggle("pub-hidden", visible === 0);
       }
+      if (visible > 0 && !firstVisibleYear) {
+        firstVisibleYear = yr;
+      }
     });
+    if (firstVisibleYear) setActiveYear(firstVisibleYear);
   }
 
   chips.forEach(function (chip) {

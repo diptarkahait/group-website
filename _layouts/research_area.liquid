@@ -1,0 +1,52 @@
+---
+layout: default
+---
+<div class="post research-detail-page">
+  <nav class="page-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ '/research/' | relative_url }}">Research</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ page.short_title | default: page.title }}</span>
+  </nav>
+
+  <section class="research-area research-area-standalone">
+    <div class="research-area-grid">
+      <div class="research-area-text">
+        <h1 class="post-title research-area-h1">{{ page.title }}</h1>
+        {% if page.summary %}
+          <p class="research-area-summary">{{ page.summary }}</p>
+        {% endif %}
+        {{ content }}
+        {% if page.pub_topic %}
+          <p class="research-area-cta">
+            <a class="btn-pill btn-pill-outline btn-pill-sm" href="{{ '/publications/' | relative_url }}?topic={{ page.pub_topic }}">
+              Browse {{ page.pub_topic_label }} publications &rarr;
+            </a>
+          </p>
+        {% endif %}
+      </div>
+      {% if page.img %}
+        <div class="research-area-side">
+          <figure class="research-area-figure">
+            <img src="{{ page.img | relative_url }}" alt="{{ page.title }}" data-zoomable>
+            {% if page.img_caption %}
+              <figcaption class="caption">{{ page.img_caption }}</figcaption>
+            {% endif %}
+          </figure>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {%- assign other_areas = site.research | sort: 'order' -%}
+  <nav class="research-siblings" aria-label="Other research areas">
+    <span class="research-siblings-label">Research Areas</span>
+    <div class="research-jump-chips">
+      <a class="chip" href="{{ '/research/' | relative_url }}">All Areas</a>
+      {% for area in other_areas %}
+        <a class="chip{% if area.slug == page.slug %} active{% endif %}" href="{{ area.url | relative_url }}">
+          {{ area.short_title | default: area.title }}
+        </a>
+      {% endfor %}
+    </div>
+  </nav>
+</div>

@@ -1,0 +1,30 @@
+{%- assign s = site.data.site -%}
+{%- assign pi = site.data.people.members | where: 'role', 'pi' | first -%}
+{% if pi %}
+  <div class="pi-feature" id="{{ pi.id }}">
+    <figure class="pi-feature-media">
+      <img
+        class="pi-feature-photo"
+        src="{{ pi.photo | prepend: '/assets/img/people/' | relative_url }}"
+        alt="Portrait of {{ pi.name }}"
+      >
+      {% if pi.photo_credit %}
+        <figcaption class="portrait-credit">{{ pi.photo_credit }}</figcaption>
+      {% endif %}
+    </figure>
+    <div>
+      <h3 class="pi-feature-name">{{ pi.name }}</h3>
+      <div class="pi-feature-title">{{ pi.title }}</div>
+      <div class="pi-feature-meta">
+        <span><i class="fa-solid fa-location-dot"></i> {{ pi.office }}</span>
+        <span><i class="fa-solid fa-envelope"></i> <a href="mailto:{{ pi.email }}">{{ pi.email }}</a></span>
+      </div>
+      <div class="pi-feature-bio">{{ pi.blurb }}</div>
+      <div class="pi-feature-links">
+        <a class="chip" href="{{ s.cv_pdf | relative_url }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
+        <a class="chip" href="{{ s.links.scholar }}"><i class="ai ai-google-scholar"></i> Google Scholar</a>
+        <a class="chip" href="{{ s.links.angew_profile }}"><i class="fa-solid fa-newspaper"></i> Angew. Chem. Profile</a>
+      </div>
+    </div>
+  </div>
+{% endif %}

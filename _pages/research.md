@@ -2,7 +2,6 @@
 layout: page
 permalink: /research/
 title: Research
-description: Developing quantum mechanics–based methods and applying them to excited-state chemistry, photocatalysis, and nonlocal electron correlation.
 nav: true
 nav_order: 1
 wide: true

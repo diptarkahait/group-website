@@ -161,7 +161,8 @@ collections:
       layout: post
     output: true
   research:
-    output: false
+    output: true
+    permalink: /research/:name/
   # Future collections (uncomment `output: true` when adding courses in _teachings/):
   teachings:
     defaults:
@@ -258,6 +259,12 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: ""
+      type: "research"
+    values:
+      layout: research_area
+      wide: true
 
 sass:
   style: compressed

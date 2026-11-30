@@ -1,0 +1,37 @@
+{%- assign s = site.data.site -%}
+{%- assign join = s.joining -%}
+<div class="join-spotlight">
+  <figure class="join-spotlight-media">
+    <img
+      class="join-spotlight-photo"
+      src="{{ join.spotlight.photo | relative_url }}"
+      alt="{{ join.spotlight.photo_alt }}"
+      loading="lazy"
+    >
+    {% if join.spotlight.photo_credit %}
+      <figcaption class="portrait-credit">{{ join.spotlight.photo_credit }}</figcaption>
+    {% endif %}
+  </figure>
+  <div class="join-spotlight-body">
+    <h3>{{ join.spotlight.heading }}</h3>
+    <p>{{ join.spotlight.body }}</p>
+    <p class="join-spotlight-sub">{{ join.spotlight.sub }}</p>
+  </div>
+</div>
+
+<div class="join-cards">
+  {% for card in join.cards %}
+    <div class="join-card">
+      <div class="join-card-icon"><i class="{{ card.icon }}"></i></div>
+      <h3>{{ card.title }}</h3>
+      <p>{{ card.body }}</p>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="join-contact-banner">
+  <span>
+    <strong>Interested in working together?</strong> Reach out at
+    <a href="mailto:{{ s.email }}">{{ s.email }}</a> or stop by <strong>{{ s.office }}</strong>.
+  </span>
+</div>

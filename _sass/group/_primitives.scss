@@ -38,6 +38,28 @@ body {
   text-align: center;
 }
 
+.page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: v.$font-family-display;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--global-text-color-muted);
+  margin-bottom: 1.25rem;
+
+  a {
+    color: var(--global-theme-color);
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      color: var(--global-gold-color);
+      text-decoration: underline;
+    }
+  }
+}
+
 // Navbar refinement ----------------------------------------------------------
 
 .navbar {
@@ -95,6 +117,122 @@ body {
   .navbar-nav {
     align-items: center;
     gap: 0.25rem;
+  }
+
+  .nav-dropdown {
+    position: relative;
+
+    .nav-dropdown-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+    }
+
+    .nav-caret {
+      font-size: 0.62rem;
+      opacity: 0.72;
+      transition: transform v.$transition-fast;
+    }
+
+    .nav-dropdown-menu {
+      list-style: none;
+      margin: 0;
+      padding: 0.45rem;
+      position: absolute;
+      top: calc(100% + 0.15rem);
+      left: 0;
+      min-width: 240px;
+      z-index: 1050;
+      background: var(--global-card-bg-color);
+      border: 1px solid var(--global-card-border);
+      border-radius: v.$radius-md;
+      box-shadow: v.$shadow-elevated;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity v.$transition-fast, transform v.$transition-fast, visibility v.$transition-fast;
+
+      // Invisible hover bridge so moving the cursor from link to menu never drops focus
+      &::before {
+        content: "";
+        position: absolute;
+        top: -0.65rem;
+        left: 0;
+        right: 0;
+        height: 0.65rem;
+      }
+    }
+
+    .nav-dropdown-item {
+      display: block;
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      font-family: v.$font-family-sans;
+      font-size: 0.89rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--global-text-color);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color v.$transition-fast, color v.$transition-fast;
+
+      &:hover,
+      &:focus {
+        background: var(--global-gold-tint);
+        color: var(--global-gold-color);
+        text-decoration: none;
+      }
+
+      &.active {
+        background: var(--global-chip-bg);
+        color: var(--global-theme-color);
+        font-weight: 600;
+      }
+    }
+
+    .nav-dropdown-divider {
+      height: 1px;
+      margin: 0.35rem 0.55rem;
+      background: var(--global-divider-color);
+    }
+
+    &:hover,
+    &:focus-within {
+      .nav-caret {
+        transform: rotate(180deg);
+      }
+
+      .nav-dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      width: 100%;
+
+      .nav-dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+        padding: 0.1rem 0 0.35rem 0.9rem;
+        min-width: 0;
+
+        &::before {
+          display: none;
+        }
+      }
+
+      .nav-dropdown-item {
+        padding: 0.35rem 0.5rem;
+        white-space: normal;
+      }
+    }
   }
 
   #search-toggle {

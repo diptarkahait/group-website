@@ -2,12 +2,11 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Complete list of publications in reverse chronological order.
 nav: true
 nav_order: 3
+wide: true
 ---
-
-{% include pub_legend.liquid variant="bar" %}
+{%- assign s = site.data.site -%}
 
 <div class="pub-controls">
   <div class="pub-filter" role="group" aria-label="Filter publications by category">
@@ -16,12 +15,24 @@ nav_order: 3
       <button type="button" class="chip" data-topic="{{ topic.slug }}">{{ topic.label }}</button>
     {% endfor %}
   </div>
-  {% include bib_search.liquid %}
-  <nav class="pub-year-jump" aria-label="Jump to publication year"></nav>
+  <div class="pub-search-row">
+    {% include bib_search.liquid %}
+    <a class="pub-scholar-link" href="{{ s.links.scholar_by_date }}">
+      <i class="ai ai-google-scholar"></i> Google Scholar
+    </a>
+  </div>
 </div>
 
-<div class="publications">
-  {% bibliography %}
+<div class="pub-layout">
+  <div class="pub-main">
+    {% include pub_legend.liquid variant="publications" %}
+    <div class="publications">
+      {% bibliography %}
+    </div>
+  </div>
+  <aside class="pub-year-rail" aria-label="Jump to publication year">
+    <nav class="pub-year-jump"></nav>
+  </aside>
 </div>
 
 <script defer src="{{ '/assets/js/pub_filter.js' | relative_url }}"></script>
