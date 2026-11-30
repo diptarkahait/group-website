@@ -30,7 +30,7 @@
     align-items: center;
     gap: 0.6rem;
     font-family: v.$font-family-display;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.13em;
     text-transform: uppercase;
@@ -60,7 +60,7 @@
 
   .hero-titles {
     font-family: v.$font-family-sans;
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     font-weight: 500;
     line-height: 1.55;
     color: var(--global-text-color-muted);
@@ -114,7 +114,7 @@
     }
 
     .hero-caption {
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       color: var(--global-text-color-muted);
       margin-top: 0.6rem;
       text-align: right;
@@ -126,11 +126,11 @@
     margin-bottom: 2.75rem;
 
     .hero-name {
-      font-size: 2.4rem;
+      font-size: 2.15rem;
     }
 
     .hero-lede {
-      font-size: 1.03rem;
+      font-size: 1.02rem;
     }
   }
 }
@@ -153,7 +153,7 @@
   .section-title {
     font-family: v.$font-family-display;
     font-weight: 700;
-    font-size: 1.56rem;
+    font-size: 1.44rem;
     letter-spacing: -0.022em;
     color: var(--global-heading-color);
     margin: 0;
@@ -169,7 +169,7 @@
   }
 
   .section-link {
-    font-size: 0.84rem;
+    font-size: 0.9rem;
     font-weight: 600;
     white-space: nowrap;
   }
@@ -214,7 +214,7 @@
   .group-highlight-body {
     h3 {
       font-family: v.$font-family-display;
-      font-size: 1.36rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: var(--global-heading-color);
       margin: 0 0 0.25rem;
@@ -223,7 +223,7 @@
     .pi-role {
       font-family: v.$font-family-sans;
       font-style: italic;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--global-theme-color);
       margin-bottom: 0.8rem;
@@ -265,7 +265,7 @@
     padding: 1.5rem 1.7rem;
 
     h3 {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -290,7 +290,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.38rem;
-        font-size: 0.85rem;
+        font-size: 0.88rem;
         font-weight: 600;
         padding: 0.36rem 0.82rem;
         border-radius: v.$radius-pill;
