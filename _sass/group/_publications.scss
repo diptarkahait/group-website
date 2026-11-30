@@ -125,20 +125,20 @@ input.bibsearch-form-input {
 
   .pub-year-label {
     font-family: v.$font-family-display;
-    font-size: 0.76rem;
+    font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--global-text-color-muted);
-    margin-right: 0.25rem;
+    margin-right: 0.3rem;
   }
 
   .pub-year-link {
     font-family: v.$font-family-display;
-    font-size: 0.8rem;
+    font-size: 0.92rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    padding: 0.18rem 0.55rem;
+    padding: 0.28rem 0.7rem;
     border-radius: v.$radius-sm;
     background: var(--global-surface-subtle);
     border: 1px solid var(--global-card-border);
@@ -176,8 +176,8 @@ input.bibsearch-form-input {
   }
 
   &.pub-numbered ol.bibliography li .pub-entry {
-    grid-template-columns: 40px 205px minmax(0, 1fr);
-    gap: 0.75rem 1.15rem;
+    grid-template-columns: 48px 205px minmax(0, 1fr);
+    gap: 0.75rem 1.2rem;
 
     @media (max-width: 640px) {
       grid-template-columns: 1fr;
@@ -186,19 +186,19 @@ input.bibsearch-form-input {
 
   .pub-num-col {
     font-family: v.$font-family-display;
-    font-size: 1.08rem;
+    font-size: 1.38rem;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.2;
     font-variant-numeric: tabular-nums;
     color: var(--global-theme-color);
     text-align: right;
-    padding-top: 0.12rem;
+    padding-top: 0.05rem;
     user-select: none;
 
     @media (max-width: 640px) {
       text-align: left;
       padding-top: 0;
-      margin-bottom: -0.25rem;
+      margin-bottom: -0.2rem;
     }
   }
 
@@ -342,9 +342,9 @@ input.bibsearch-form-input {
 
       .periodical {
         font-family: v.$font-family-sans;
-        font-size: 0.91rem;
+        font-size: 0.96rem;
         color: var(--global-text-color-muted);
-        margin-top: 0.22rem;
+        margin-top: 0.24rem;
 
         em {
           color: var(--global-text-color);
