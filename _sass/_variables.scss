@@ -72,16 +72,16 @@ $font-family-sans: "Avenir", "Avenir Next", "Nunito Sans", -apple-system, BlinkM
 $font-family-display: "Avenir Next", "Avenir", "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !default;
 $font-family-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !default;
 
-// Modular type scale
-$text-hero: 3.65rem !default;       // Home hero display title (Avenir Next Bold)
-$text-page-title: 2.5rem !default;  // Page H1 titles (Avenir Next Bold)
-$text-section: 1.62rem !default;    // Major section H2s (Avenir Next Bold)
-$text-subhead: 1.24rem !default;    // Card / subsection H3s (Avenir Next Demi Bold)
-$text-lede: 1.15rem !default;       // Hero lede & page descriptions (Avenir Book)
-$text-body: 0.99rem !default;       // Primary prose & news copy (Avenir Book)
-$text-meta: 0.91rem !default;       // Authors, journals, card blurbs (Avenir Book)
-$text-ui: 0.84rem !default;         // Chips, dates, metadata (Avenir Next Medium/Demi Bold)
-$text-micro: 0.75rem !default;      // Eyebrows, buttons, captions (Avenir Next Demi Bold)
+// Modular type scale (base body prose at 14pt; display & UI tuned to halfway sweet spot)
+$text-hero: 3.35rem !default;       // Home hero display title (Avenir Next Bold)
+$text-page-title: 2.3rem !default;  // Page H1 titles (Avenir Next Bold)
+$text-section: 1.5rem !default;     // Major section H2s (Avenir Next Bold)
+$text-subhead: 1.15rem !default;    // Card / subsection H3s (Avenir Next Demi Bold)
+$text-lede: 1.08rem !default;       // Hero lede & page descriptions (Avenir Book)
+$text-body: 1rem !default;          // Primary prose & news copy (Avenir 14pt)
+$text-meta: 0.86rem !default;       // Authors, journals, card blurbs (Avenir Book)
+$text-ui: 0.79rem !default;         // Chips, dates, metadata (Avenir Next Medium/Demi Bold)
+$text-micro: 0.71rem !default;      // Eyebrows, buttons, captions (Avenir Next Demi Bold)
 
 // Font awesome location
 $fa-font-path: "../webfonts";

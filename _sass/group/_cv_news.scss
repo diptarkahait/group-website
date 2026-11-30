@@ -22,11 +22,11 @@
     margin-bottom: 2.75rem;
 
     .cv-section-title {
-      font-size: 1.35rem;
+      font-size: 1.24rem;
       font-weight: 700;
       letter-spacing: -0.015em;
-      padding-bottom: 0.5rem;
-      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.95rem;
       border-bottom: 1px solid var(--global-divider-color);
       color: var(--global-text-color);
     }
@@ -67,10 +67,10 @@
 
     .cv-badge {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.69rem;
       font-weight: 700;
       letter-spacing: 0.02em;
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.6rem;
       border-radius: v.$radius-sm;
       background: var(--global-theme-color);
       color: var(--global-hover-text-color);
@@ -83,20 +83,20 @@
     }
 
     .cv-location {
-      font-size: 0.78rem;
+      font-size: 0.73rem;
       color: var(--global-text-color-muted);
       padding-left: 0.15rem;
     }
 
     .cv-teaching-inst {
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--global-theme-color);
     }
 
     .cv-item-title {
       font-family: v.$font-family-display;
-      font-size: 1.06rem;
+      font-size: 0.98rem;
       font-weight: 700;
       line-height: 1.35;
       color: var(--global-heading-color);
@@ -125,20 +125,21 @@
     .cv-item-sub {
       font-family: v.$font-family-sans;
       font-style: italic;
-      font-size: 0.96rem;
+      font-size: 0.89rem;
       font-weight: 500;
       color: var(--global-theme-color);
       margin-top: 0.14rem;
     }
 
     .cv-item-note {
-      font-size: 0.89rem;
-      line-height: 1.55;
+      font-size: 0.84rem;
+      line-height: 1.54;
       color: var(--global-text-color-muted);
-      margin-top: 0.22rem;
+      margin-top: 0.2rem;
 
       &.cv-item-note-main {
         margin-top: 0;
+        font-size: v.$text-body;
         color: var(--global-text-color);
       }
     }
@@ -178,7 +179,7 @@
 
   .news-date {
     font-family: v.$font-family-display;
-    font-size: 0.82rem;
+    font-size: 0.77rem;
     font-weight: 600;
     color: var(--global-theme-color);
     white-space: nowrap;
