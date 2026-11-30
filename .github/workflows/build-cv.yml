@@ -1,0 +1,43 @@
+name: Build LaTeX CV
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "cv/cv.tex"
+      - ".github/workflows/build-cv.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-cv:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Compile cv/cv.tex with TeX Live
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: cv
+          root_file: cv.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Copy compiled PDF to assets/pdf/
+        run: |
+          mkdir -p assets/pdf
+          cp cv/cv.pdf assets/pdf/diptarka_hait_cv.pdf
+
+      - name: Commit updated CV PDF if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet assets/pdf/diptarka_hait_cv.pdf; then
+            git add assets/pdf/diptarka_hait_cv.pdf
+            git commit -m "Rebuild CV PDF from cv/cv.tex"
+            git push
+          fi

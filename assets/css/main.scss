@@ -14,7 +14,7 @@
 @use "themes";
 @use "layout";
 
-// Core styles organized by usage
+// Core al-folio gem styles (kept intact for future posts, teachings, tabs, etc.)
 @use "typography";
 @use "navbar";
 @use "footer";
@@ -22,12 +22,14 @@
 @use "publications";
 @use "components";
 @use "utilities";
-
-// Other specialized styles
 @use "tabs";
 @use "teachings";
 @use "typograms";
 
-// Hait Group custom editorial layouts & components
-@use "home";
-@use "group";
+// Hait Group modular styles (_sass/group/)
+@use "group/primitives" as group-primitives;
+@use "group/home" as group-home;
+@use "group/research" as group-research;
+@use "group/team" as group-team;
+@use "group/publications" as group-publications;
+@use "group/cv_news" as group-cv-news;

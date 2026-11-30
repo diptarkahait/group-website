@@ -71,7 +71,7 @@
         {%- assign author_is_corr = false -%}
         {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^#]', '' | strip -%}
         {%- assign author_first_clean = author.first | regex_replace: '[*∗†‡§¶‖&^#]', '' | strip -%}
-        {%- assign author_last_norm = author_last_name | downcase | replace: 'í', 'i' | replace: 'á', 'a' | replace: 'é', 'e' | replace: 'ó', 'o' | replace: 'ú', 'u' | replace: 'ö', 'o' | replace: 'ü', 'u' | replace: 'à', 'a' | replace: 'ø', 'o' | replace: 'ß', 'ss' -%}
+        {%- capture author_last_norm -%}{% include normalize_name.liquid name=author_last_name %}{%- endcapture -%}
         {%- assign author_has_star = false -%}
         {%- if author.first contains '*' or author.last contains '*' -%}
           {%- assign author_has_star = true -%}
@@ -80,7 +80,7 @@
           {%- assign author_is_corr = true -%}
         {%- endif -%}
         {%- for corr_item in corr_list -%}
-          {%- assign corr_norm = corr_item | strip | downcase | replace: 'í', 'i' | replace: 'á', 'a' | replace: 'é', 'e' | replace: 'ó', 'o' | replace: 'ú', 'u' | replace: 'ö', 'o' | replace: 'ü', 'u' | replace: 'à', 'a' | replace: 'ø', 'o' | replace: 'ß', 'ss' -%}
+          {%- capture corr_norm -%}{% include normalize_name.liquid name=corr_item %}{%- endcapture -%}
           {%- if corr_norm != '' and author_last_norm == corr_norm -%}
             {%- assign author_is_corr = true -%}
           {%- endif -%}
@@ -172,17 +172,9 @@
         {% assign kws = entry.keywords | split: ',' %}
         <span class="pub-topic-tags">
           {% for kw in kws %}
-            {% assign kw_slug = kw | strip %}
-            {% case kw_slug %}
-              {% when 'wavefunction-theory' %}{% assign kw_label = 'Wavefunction Theory' %}
-              {% when 'dft' %}{% assign kw_label = 'DFT' %}
-              {% when 'excited-state' %}{% assign kw_label = 'Excited State' %}
-              {% when 'quantum-computing' %}{% assign kw_label = 'Quantum Computing' %}
-              {% when 'machine-learning' %}{% assign kw_label = 'Machine Learning' %}
-              {% when 'synthetic-chemistry' %}{% assign kw_label = 'Synthetic Chemistry' %}
-              {% else %}{% assign kw_label = kw_slug %}
-            {% endcase %}
-            <span class="pub-topic-pill">{{ kw_label }}</span>
+            {%- assign kw_slug = kw | strip -%}
+            {%- assign topic_match = site.data.publications.topics | where: 'slug', kw_slug | first -%}
+            <span class="pub-topic-pill">{{ topic_match.label | default: kw_slug }}</span>
           {% endfor %}
         </span>
       {% endif %}

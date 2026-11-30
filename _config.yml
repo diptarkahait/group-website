@@ -162,6 +162,11 @@ collections:
     output: true
   research:
     output: false
+  # Future collections (uncomment `output: true` when adding courses in _teachings/):
+  teachings:
+    defaults:
+      layout: page
+    output: false
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -188,20 +193,15 @@ exclude:
   - cv/
   - Dockerfile
   - docker-compose.yml
-  - docker-compose-slim.yml
   - docs/
   - Gemfile
   - Gemfile.lock
   - LICENSE
-  - lighthouse_results/
   - package.json
   - package-lock.json
   - purgecss.config.js
   - README.md
-  - readme_preview/
-  - gems/
-  - migrations/
-  - test/
+  - requirements.txt
   - vendor
   - _config_dev.yml
 keep_files:

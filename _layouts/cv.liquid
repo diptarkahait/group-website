@@ -7,9 +7,10 @@ layout: default
     {% if page.description %}
       <p class="post-description">{{ page.description }}</p>
     {% endif %}
-    {% if page.cv_pdf %}
+    {% assign cv_pdf_path = page.cv_pdf | default: site.data.site.cv_pdf %}
+    {% if cv_pdf_path %}
       <div class="cv-download-bar">
-        <a class="btn-pill btn-pill-primary btn-pill-sm" href="{{ page.cv_pdf | relative_url }}" target="_blank" rel="noopener noreferrer">
+        <a class="btn-pill btn-pill-primary btn-pill-sm" href="{{ cv_pdf_path | relative_url }}" target="_blank" rel="noopener noreferrer">
           <i class="fa-solid fa-file-pdf"></i> Full CV (PDF)
         </a>
       </div>

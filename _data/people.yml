@@ -1,4 +1,4 @@
-# Group roster.
+# Group roster rendered on /team/ (and the PI spotlight on the Home page).
 # To add a new member, append an entry under `members` with one of the role keys below.
 # Photos go in assets/img/people/<filename>; omit `photo` to display an automatic initials avatar.
 
@@ -22,6 +22,7 @@ members:
     office: 609 Havemeyer Hall
     email: diptarka.hait@columbia.edu
     photo: diptarka_hait.jpg
+    photo_credit: "Photo: Ann Hermes/Simons Foundation"
     home_bio: >
       Dip is an Assistant Professor in the Department of Chemistry at Columbia University and an
       Associate Research Scientist at the Initiative for Computational Catalysis at the Flatiron Institute.
@@ -44,8 +45,9 @@ members:
   # - id: jane-doe
   #   name: Jane Doe
   #   role: phd
-  #   title: PhD Student, Columbia Chemistry
+  #   title: Ph.D. Student, Columbia Chemistry
   #   photo: jane_doe.jpg
+  #   photo_credit: ""
   #   blurb: Orbital-optimized DFT for nonadiabatic dynamics.
   #   research: [excited-states]
   #   links:

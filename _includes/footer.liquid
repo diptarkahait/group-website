@@ -1,20 +1,21 @@
+{%- assign s = site.data.site -%}
 <footer class="site-footer" role="contentinfo">
   <div class="container-wide">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="{{ '/assets/img/hait_logo.png' | relative_url }}" alt="Hait Group crest">
+        <img src="{{ '/assets/img/hait_logo.png' | relative_url }}" alt="{{ s.group_name }} crest">
         <div>
-          <strong>Hait Group</strong> &middot; 609 Havemeyer Hall, Columbia University, New York, NY 10027
+          <strong>{{ s.group_name }}</strong> &middot; {{ s.office }}, {{ s.institution }}, {{ s.city_state_zip }}
         </div>
       </div>
       <div class="footer-links">
-        <a href="https://www.chem.columbia.edu/content/diptarka-hait-0">Columbia Chemistry</a>
-        <a href="https://www.simonsfoundation.org/people/diptarka-hait">Flatiron ICC</a>
-        <a href="https://scholar.google.com/citations?hl=en&user=R2WrGKMAAAAJ">Google Scholar</a>
-        <a href="mailto:diptarka.hait@columbia.edu">Email</a>
+        <a href="{{ s.links.columbia_profile }}">Columbia Chemistry</a>
+        <a href="{{ s.links.flatiron_profile }}">Flatiron ICC</a>
+        <a href="{{ s.links.scholar }}">Google Scholar</a>
+        <a href="mailto:{{ s.email }}">Email</a>
       </div>
       <div class="footer-meta">
-        <span>&copy; {{ site.time | date: '%Y' }} Hait Group. {{ site.footer_text }}</span>
+        <span>&copy; {{ site.time | date: '%Y' }} {{ s.group_name }}. {{ site.footer_text }}</span>
         {% if site.last_updated %}
           <span>Last updated {{ 'now' | date: '%B %Y' }}</span>
         {% endif %}

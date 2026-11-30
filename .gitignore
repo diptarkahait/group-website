@@ -1,5 +1,6 @@
 _site
 .bundle
+.DS_Store
 .DS_store
 .idea
 .jekyll-cache
@@ -9,13 +10,20 @@ _site
 .tweet-cache
 .venv
 assets/libs/
-assets/rendercv/rendercv_output/*.typ
 al-folio-upgrade-report.md
 node_modules/
-output/playwright/
-test-results/
 vendor
 
-# Python bytecode from bin/ helper scripts
+# LaTeX CV build scratch files (keep cv/cv.tex tracked; compiled PDF lives in assets/pdf/)
+cv/*.aux
+cv/*.fdb_latexmk
+cv/*.fls
+cv/*.log
+cv/*.out
+cv/*.pdf
+cv/*.synctex.gz
+cv/*.toc
+
+# Python bytecode
 __pycache__/
 *.pyc

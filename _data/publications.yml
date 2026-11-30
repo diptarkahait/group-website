@@ -1,0 +1,18 @@
+# Publication topic categories.
+# Slugs match the comma-separated `keywords` field in `_bibliography/papers.bib`
+# and the `pub_topic` frontmatter field in `_research/*.md`.
+# Both the filter buttons on /publications/ and the topic tags on every paper read from this list.
+
+topics:
+  - slug: wavefunction-theory
+    label: Wavefunction Theory
+  - slug: dft
+    label: DFT
+  - slug: excited-state
+    label: Excited State
+  - slug: quantum-computing
+    label: Quantum Computing
+  - slug: machine-learning
+    label: Machine Learning
+  - slug: synthetic-chemistry
+    label: Synthetic Chemistry

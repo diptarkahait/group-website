@@ -1,0 +1,55 @@
+# Single source of truth for Hait Group identity, contact details, external links, and recruiting copy.
+# Edit values here to update the Home page, Team page, Publications page, CV page, and Footer simultaneously.
+
+group_name: Hait Group
+eyebrow: Theoretical & Computational Chemistry
+department: Department of Chemistry
+department_url: https://www.chem.columbia.edu/
+institution: Columbia University
+
+office: 609 Havemeyer Hall
+street: 3000 Broadway
+city_state_zip: New York, NY 10027
+email: diptarka.hait@columbia.edu
+cv_pdf: /assets/pdf/diptarka_hait_cv.pdf
+
+links:
+  scholar_id: R2WrGKMAAAAJ
+  scholar: https://scholar.google.com/citations?hl=en&user=R2WrGKMAAAAJ
+  scholar_by_date: https://scholar.google.com/citations?hl=en&user=R2WrGKMAAAAJ&view_op=list_works&sortby=pubdate
+  columbia_profile: https://www.chem.columbia.edu/content/diptarka-hait-0
+  flatiron_profile: https://www.simonsfoundation.org/people/diptarka-hait
+  angew_profile: https://onlinelibrary.wiley.com/doi/epdf/10.1002/anie.202315385
+
+# Recruiting section rendered on /team/#join
+joining:
+  spotlight:
+    photo: /assets/img/people/roaree.jpg
+    photo_alt: Roar-ee the Columbia Lion mascot beside Alma Mater on Low Steps
+    photo_credit: "Photo: Eileen Barroso/Columbia University"
+    heading: Interested in joining us?
+    body: >
+      We are actively building the Hait Group at Columbia University and welcome inquiries from motivated
+      undergraduates, prospective Ph.D. students, and postdoctoral researchers interested in theoretical and
+      computational chemistry, electronic structure theory, excited-state dynamics, and photocatalysis.
+    sub: "<em>Your photo could be here next!</em> See below for how to reach out or apply."
+
+  cards:
+    - icon: fa-solid fa-microscope
+      title: Postdoctoral Researchers
+      body: >
+        Prospective postdocs should email Dip with a CV, a brief statement of research interests, and contact
+        information for references. It is also possible to work with Dip through the
+        <a href="https://www.simonsfoundation.org/flatiron/initiative-for-computational-catalysis/">Initiative for Computational Catalysis</a>
+        at the Flatiron Institute (which has its own Fellowship program).
+    - icon: fa-solid fa-graduation-cap
+      title: Prospective Ph.D. Students
+      body: >
+        Apply through the <a href="https://www.chem.columbia.edu/content/admissions">Columbia Chemistry graduate program</a>
+        and mention your interest in the Hait Group in your application. Current Columbia graduate students are warmly
+        invited to email Dip to discuss research opportunities.
+    - icon: fa-solid fa-atom
+      title: Columbia Undergraduates
+      body: >
+        Columbia and Barnard undergraduates interested in research during the academic year or summer should reach out
+        by email with a short note describing your coursework, background, and research interests.

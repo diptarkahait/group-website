@@ -1,0 +1,318 @@
+/*******************************************************************************
+ * Shared Hait Group layout helpers, navbar, buttons, chips, avatars, credits,
+ * and editorial footer.
+ ******************************************************************************/
+
+@use "../variables" as v;
+
+// Layout helpers -------------------------------------------------------------
+
+body {
+  overflow-x: clip;
+}
+
+.container-wide {
+  width: 100%;
+  max-width: v.$max-content-width-wide;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.measure {
+  max-width: v.$max-content-width;
+}
+
+.full-bleed {
+  width: auto;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.portrait-credit {
+  font-size: 0.71rem;
+  line-height: 1.35;
+  color: var(--global-text-color-muted);
+  margin-top: 0.45rem;
+  text-align: center;
+}
+
+// Navbar refinement ----------------------------------------------------------
+
+.navbar {
+  background-color: var(--global-nav-bg) !important;
+  border-top: 3px solid var(--global-theme-color);
+  border-bottom: 1px solid var(--global-divider-color);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+
+  .container,
+  .container-wide {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar-brand.group-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: v.$font-family-display;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--global-heading-color);
+
+    &:hover {
+      color: var(--global-gold-color);
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 0 0 1px var(--global-divider-color);
+    }
+
+    .brand-sub {
+      font-weight: 500;
+      color: var(--global-text-color-muted);
+      font-size: 0.84rem;
+      letter-spacing: 0.01em;
+
+      @media (max-width: 820px) {
+        display: none;
+      }
+    }
+  }
+
+  .navbar-nav {
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  #search-toggle {
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: v.$radius-pill;
+      border: 1px solid var(--global-divider-color);
+      background: var(--global-surface-subtle);
+      color: var(--global-text-color-muted);
+      transition: border-color v.$transition-fast, color v.$transition-fast;
+
+      &:hover {
+        border-color: var(--global-theme-color);
+        color: var(--global-theme-color);
+      }
+    }
+  }
+}
+
+// Pill CTA buttons -----------------------------------------------------------
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: v.$radius-pill;
+  font-family: v.$font-family-display;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+  padding: 0.65rem 1.35rem;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color v.$transition-fast, color v.$transition-fast, border-color v.$transition-fast, transform v.$transition-fast,
+    box-shadow v.$transition-fast;
+
+  &.btn-pill-sm {
+    font-size: 0.84rem;
+    padding: 0.48rem 1.08rem;
+  }
+}
+
+.btn-pill-primary {
+  background-color: var(--global-theme-color);
+  border: 1.5px solid var(--global-theme-color);
+  color: var(--global-hover-text-color) !important;
+
+  &:hover,
+  &:focus {
+    background-color: var(--global-hover-color);
+    border-color: var(--global-hover-color);
+    color: var(--global-hover-text-color) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(29, 79, 145, 0.22);
+  }
+}
+
+.btn-pill-outline {
+  background: var(--global-card-bg-color);
+  border: 1.5px solid var(--global-card-border);
+  color: var(--global-text-color) !important;
+
+  &:hover,
+  &:focus {
+    border-color: var(--global-gold-color);
+    color: var(--global-gold-color) !important;
+    background: var(--global-gold-tint);
+    transform: translateY(-1px);
+  }
+}
+
+// Avatars --------------------------------------------------------------------
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: v.$radius-md;
+  object-fit: cover;
+  background: var(--global-chip-bg);
+  color: var(--global-chip-text);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  border: 1px solid var(--global-card-border);
+
+  &.avatar-md {
+    width: 120px;
+    height: 144px;
+    font-size: 1.9rem;
+  }
+
+  &.avatar-sm {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 1rem;
+  }
+
+  &.avatar-xs {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    vertical-align: middle;
+  }
+}
+
+// Chips (research jump links, publication filters, profile links) ------------
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: v.$font-family-display;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.4em 0.9em;
+  margin: 0.2rem 0.25rem 0.2rem 0;
+  border-radius: v.$radius-pill;
+  border: 1px solid transparent;
+  background: var(--global-chip-bg);
+  color: var(--global-chip-text) !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color v.$transition-fast, color v.$transition-fast, border-color v.$transition-fast, transform v.$transition-fast;
+
+  .chip-count {
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.78;
+    padding: 0.08rem 0.42rem;
+    border-radius: v.$radius-pill;
+    background: rgba(29, 79, 145, 0.12);
+  }
+
+  &:hover,
+  &.active {
+    background: var(--global-theme-color);
+    color: var(--global-hover-text-color) !important;
+
+    .chip-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+      opacity: 1;
+    }
+  }
+}
+
+// Editorial non-fixed footer -------------------------------------------------
+
+footer.site-footer {
+  background: var(--global-footer-bg-color);
+  border-top: 1px solid var(--global-divider-color);
+  padding: 2.5rem 0;
+  margin-top: 4.5rem;
+  font-size: 0.88rem;
+  color: var(--global-footer-text-color);
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+
+    img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 0 0 1px var(--global-divider-color);
+    }
+
+    strong {
+      color: var(--global-text-color);
+    }
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+
+    a {
+      color: var(--global-footer-link-color);
+      font-weight: 600;
+
+      &:hover,
+      &:focus {
+        color: var(--global-gold-color);
+      }
+    }
+  }
+
+  .footer-meta {
+    width: 100%;
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--global-divider-color);
+    font-size: 0.8rem;
+    color: var(--global-footer-text-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+}

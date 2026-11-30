@@ -1,0 +1,192 @@
+/*******************************************************************************
+ * Streamlined Curriculum Vitae layout and clean News timeline.
+ ******************************************************************************/
+
+@use "../variables" as v;
+
+// Streamlined CV layout ------------------------------------------------------
+
+.cv-page {
+  .cv-download-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+  }
+
+  .cv-sections {
+    margin-top: 2.25rem;
+  }
+
+  .cv-section {
+    margin-bottom: 2.75rem;
+
+    .cv-section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--global-divider-color);
+      color: var(--global-text-color);
+    }
+  }
+
+  .cv-timeline {
+    display: flex;
+    flex-direction: column;
+
+    .cv-row {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 0.5rem 1.5rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--global-divider-color);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      @media (max-width: 620px) {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+    }
+
+    &.cv-timeline-compact .cv-row {
+      padding: 0.65rem 0;
+    }
+
+    .cv-date {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.28rem;
+      padding-top: 0.1rem;
+    }
+
+    .cv-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 0.25rem 0.65rem;
+      border-radius: v.$radius-sm;
+      background: var(--global-theme-color);
+      color: var(--global-hover-text-color);
+      white-space: nowrap;
+
+      &.cv-badge-subtle {
+        background: var(--global-chip-bg);
+        color: var(--global-chip-text);
+      }
+    }
+
+    .cv-location {
+      font-size: 0.78rem;
+      color: var(--global-text-color-muted);
+      padding-left: 0.15rem;
+    }
+
+    .cv-teaching-inst {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--global-theme-color);
+    }
+
+    .cv-item-title {
+      font-family: v.$font-family-display;
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--global-heading-color);
+
+      a {
+        color: var(--global-heading-color);
+        text-decoration: none;
+        transition: color v.$transition-fast;
+
+        &:hover {
+          color: var(--global-gold-color);
+          text-decoration: underline;
+          text-decoration-color: var(--global-gold-color);
+        }
+      }
+
+      .cv-item-inline-org {
+        font-family: v.$font-family-sans;
+        font-weight: 500;
+        font-style: italic;
+        color: var(--global-text-color-muted);
+        margin-left: 0.25rem;
+      }
+    }
+
+    .cv-item-sub {
+      font-family: v.$font-family-sans;
+      font-style: italic;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--global-theme-color);
+      margin-top: 0.14rem;
+    }
+
+    .cv-item-note {
+      font-size: 0.89rem;
+      line-height: 1.55;
+      color: var(--global-text-color-muted);
+      margin-top: 0.22rem;
+
+      &.cv-item-note-main {
+        margin-top: 0;
+        color: var(--global-text-color);
+      }
+    }
+  }
+}
+
+// Clean News Timeline --------------------------------------------------------
+
+.news-feed {
+  .news-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .news-item {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 0.4rem 1.25rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+    align-items: baseline;
+
+    &:first-child {
+      padding-top: 0.25rem;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 560px) {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+
+  .news-date {
+    font-family: v.$font-family-display;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--global-theme-color);
+    white-space: nowrap;
+  }
+
+  .news-body {
+    font-family: v.$font-family-sans;
+    font-size: v.$text-body;
+    line-height: 1.64;
+  }
+}

@@ -3,57 +3,40 @@ name: Upgrade contract checks
 on:
   push:
     branches:
-      - master
       - main
-      - v1.0-dev
+      - master
     paths:
       - "_config.yml"
       - "_data/**"
-      - "_pages/**"
-      - "_posts/**"
-      - "_projects/**"
-      - "assets/**"
+      - "_includes/**"
+      - "_layouts/**"
+      - "_sass/**"
       - "Gemfile"
       - "Gemfile.lock"
-      - "test/integration_upgrade_cli.sh"
-      - ".github/workflows/upgrade-check.yml"
+      - ".al-folio-overrides.yml"
   pull_request:
     branches:
-      - master
       - main
-      - v1.0-dev
+      - master
     paths:
       - "_config.yml"
-      - "_data/**"
-      - "_pages/**"
-      - "_posts/**"
-      - "_projects/**"
-      - "assets/**"
+      - "_includes/**"
+      - "_layouts/**"
+      - "_sass/**"
       - "Gemfile"
       - "Gemfile.lock"
-      - "test/integration_upgrade_cli.sh"
-      - ".github/workflows/upgrade-check.yml"
+      - ".al-folio-overrides.yml"
 
 jobs:
   upgrade-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v7
-
-      - name: Setup Ruby 💎
+      - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3.5"
           bundler-cache: true
-
-      - name: Run upgrade audit 🧪
+      - name: Run al-folio upgrade audit
         run: bundle exec al-folio upgrade audit
-
-      - name: Upload upgrade report 📄
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: al-folio-upgrade-report
-          path: al-folio-upgrade-report.md
-          if-no-files-found: ignore

@@ -1,14 +1,15 @@
 ---
 layout: default
 ---
+{%- assign s = site.data.site -%}
 <div class="home">
   <!-- Editorial Hero -->
   <section class="hero full-bleed">
     <div class="container-wide">
       <div class="hero-grid">
         <div class="hero-text">
-          <div class="hero-eyebrow">Theoretical &amp; Computational Chemistry</div>
-          <h1 class="hero-name">{{ page.hero_title | default: 'Hait Group' }}</h1>
+          <div class="hero-eyebrow">{{ s.eyebrow }}</div>
+          <h1 class="hero-name">{{ page.hero_title | default: s.group_name }}</h1>
           {% if page.subtitle %}
             <p class="hero-titles">{{ page.subtitle }}</p>
           {% endif %}
@@ -61,7 +62,9 @@ layout: default
             src="{{ pi.photo | prepend: '/assets/img/people/' | relative_url }}"
             alt="Portrait of {{ pi.name }}"
           >
-          <figcaption class="portrait-credit">Photo: Ann Hermes/Simons Foundation</figcaption>
+          {% if pi.photo_credit %}
+            <figcaption class="portrait-credit">{{ pi.photo_credit }}</figcaption>
+          {% endif %}
         </figure>
         <div class="group-highlight-body">
           <h3>{{ pi.name }}</h3>
@@ -84,10 +87,7 @@ layout: default
         <h2 class="section-title"><a href="{{ '/publications/' | relative_url }}">Selected Publications</a></h2>
         <a class="section-link" href="{{ '/publications/' | relative_url }}">All publications &rarr;</a>
       </div>
-      <div class="pub-legend-inline">
-        <span><sup class="cofirst-mark">*</sup> Equal contribution</span>
-        <span><sup class="corr-mark"><i class="fa-regular fa-envelope"></i></sup> Corresponding author</span>
-      </div>
+      {% include pub_legend.liquid variant="inline" %}
       {% include selected_papers.liquid %}
     </section>
   {% endif %}
@@ -112,21 +112,21 @@ layout: default
       <div class="contact-card">
         <h3>Spatial Coordinates</h3>
         <p>
-          609 Havemeyer Hall<br>
-          Department of Chemistry, Columbia University<br>
-          3000 Broadway, New York, NY 10027
+          {{ s.office }}<br>
+          {{ s.department }}, {{ s.institution }}<br>
+          {{ s.street }}, {{ s.city_state_zip }}
         </p>
       </div>
       <div class="contact-card">
         <h3>Get in Touch</h3>
         <p>
-          <a href="mailto:diptarka.hait@columbia.edu">diptarka.hait@columbia.edu</a>
+          <a href="mailto:{{ s.email }}">{{ s.email }}</a>
         </p>
         <div class="contact-social-links">
-          <a href="https://scholar.google.com/citations?hl=en&user=R2WrGKMAAAAJ"><i class="ai ai-google-scholar"></i> Google Scholar</a>
-          <a href="https://www.chem.columbia.edu/content/diptarka-hait-0"><i class="fa-solid fa-building-columns"></i> Columbia</a>
-          <a href="https://www.simonsfoundation.org/people/diptarka-hait"><i class="fa-solid fa-atom"></i> Flatiron</a>
-          <a href="{{ '/assets/pdf/diptarka_hait_cv.pdf' | relative_url }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
+          <a href="{{ s.links.scholar }}"><i class="ai ai-google-scholar"></i> Google Scholar</a>
+          <a href="{{ s.links.columbia_profile }}"><i class="fa-solid fa-building-columns"></i> Columbia</a>
+          <a href="{{ s.links.flatiron_profile }}"><i class="fa-solid fa-atom"></i> Flatiron</a>
+          <a href="{{ s.cv_pdf | relative_url }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
         </div>
       </div>
     </div>

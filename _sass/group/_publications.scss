@@ -1,0 +1,437 @@
+/*******************************************************************************
+ * Publications: legend, 6-category filter, year-jump bar, left-gutter numbers,
+ * zoomable TOC frames, author markers, and Gold hover accents.
+ ******************************************************************************/
+
+@use "../variables" as v;
+
+// Legends & author markers ---------------------------------------------------
+
+.pub-legend-bar {
+  @include v.subtle-surface(10px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1.1rem;
+  margin-bottom: 1.35rem;
+  font-size: 0.86rem;
+  color: var(--global-text-color-muted);
+
+  .pub-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 1.25rem;
+  }
+
+  .legend-self {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--global-text-color);
+    border-bottom: 1.5px solid var(--global-theme-color);
+    margin-right: 0.25rem;
+  }
+
+  .pub-scholar-link {
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+}
+
+.pub-legend-inline {
+  font-size: 0.82rem;
+  color: var(--global-text-color-muted);
+  margin-top: -0.75rem;
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.cofirst-mark {
+  color: var(--global-theme-color);
+  font-weight: 700;
+  font-size: 0.8em;
+  margin-left: 1px;
+  cursor: help;
+}
+
+.corr-mark {
+  color: var(--global-gold-color);
+  font-size: 0.72em;
+  margin-left: 3px;
+  cursor: help;
+
+  i {
+    color: inherit;
+  }
+}
+
+// Controls: category filter, search input, year-jump buttons -----------------
+
+.pub-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.pub-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.pub-hidden {
+  display: none !important;
+}
+
+#bibsearch,
+input.bibsearch-form-input {
+  width: 100%;
+  max-width: 440px;
+  padding: 0.58rem 0.95rem;
+  margin-bottom: 0;
+  font-family: v.$font-family-sans;
+  font-size: 0.92rem;
+  color: var(--global-text-color);
+  background: var(--global-card-bg-color);
+  border: 1.5px solid var(--global-card-border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color v.$transition-fast, box-shadow v.$transition-fast;
+
+  &::placeholder {
+    color: var(--global-text-color-muted);
+  }
+
+  &:focus {
+    border-color: var(--global-theme-color);
+    box-shadow: 0 0 0 3px var(--global-chip-bg);
+  }
+}
+
+.pub-year-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  padding-top: 0.2rem;
+
+  .pub-year-label {
+    font-family: v.$font-family-display;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--global-text-color-muted);
+    margin-right: 0.25rem;
+  }
+
+  .pub-year-link {
+    font-family: v.$font-family-display;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: 0.18rem 0.55rem;
+    border-radius: v.$radius-sm;
+    background: var(--global-surface-subtle);
+    border: 1px solid var(--global-card-border);
+    color: var(--global-theme-color);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color v.$transition-fast, border-color v.$transition-fast, background-color v.$transition-fast;
+
+    &:hover,
+    &:focus {
+      color: var(--global-gold-color);
+      border-color: var(--global-gold-color);
+      background: var(--global-gold-tint);
+      text-decoration: none;
+    }
+  }
+}
+
+// Bibliography entries & enlarged left-gutter reverse numbering --------------
+
+.publications {
+  h2.bibliography {
+    font-family: v.$font-family-display;
+    color: var(--global-theme-color);
+    font-weight: 700;
+    font-size: 1.45rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+    border-top: 1px solid var(--global-divider-color);
+    padding-top: 0.9rem;
+    margin-top: 2.2rem;
+    margin-bottom: 1.15rem;
+    text-align: right;
+    scroll-margin-top: 84px;
+  }
+
+  &.pub-numbered ol.bibliography li .pub-entry {
+    grid-template-columns: 40px 205px minmax(0, 1fr);
+    gap: 0.75rem 1.15rem;
+
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pub-num-col {
+    font-family: v.$font-family-display;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    color: var(--global-theme-color);
+    text-align: right;
+    padding-top: 0.12rem;
+    user-select: none;
+
+    @media (max-width: 640px) {
+      text-align: left;
+      padding-top: 0;
+      margin-bottom: -0.25rem;
+    }
+  }
+
+  ol.bibliography {
+    list-style: none;
+    padding: 0;
+
+    li {
+      margin-bottom: 0.95rem;
+
+      .pub-entry {
+        display: grid;
+        grid-template-columns: 205px minmax(0, 1fr);
+        gap: 0.75rem 1.45rem;
+        align-items: start;
+        padding: 0.95rem 1rem;
+        margin-left: -1rem;
+        margin-right: -1rem;
+        border-radius: v.$radius-md;
+        border-left: 3px solid transparent;
+        transition: background-color 0.18s ease, border-left-color 0.18s ease;
+
+        &:hover {
+          background: var(--global-surface-subtle);
+          border-left-color: var(--global-gold-color);
+        }
+
+        @media (max-width: 640px) {
+          grid-template-columns: 1fr;
+          margin-left: 0;
+          margin-right: 0;
+          padding: 0.75rem 0.65rem;
+        }
+
+        > .col,
+        > [class*="col-"] {
+          width: auto;
+          max-width: none;
+          padding: 0;
+        }
+      }
+
+      .pub-preview-col {
+        margin-bottom: 0;
+        padding-top: 0.1rem;
+
+        .pub-preview-frame {
+          width: 100%;
+          height: 126px;
+          border-radius: 9px;
+          background: var(--global-figure-canvas);
+          border: 1px solid var(--global-card-border);
+          padding: 0.35rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+          box-shadow: v.$shadow-card;
+          transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+          &:hover {
+            border-color: var(--global-theme-color);
+            box-shadow: 0 4px 14px rgba(0, 48, 135, 0.1);
+          }
+
+          @media (max-width: 640px) {
+            max-width: 280px;
+            height: 148px;
+          }
+        }
+
+        .pub-preview-img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          display: block;
+          border-radius: 5px;
+          cursor: zoom-in;
+        }
+
+        .pub-preview-placeholder {
+          background: var(--global-surface-subtle);
+          flex-direction: column;
+          gap: 0.2rem;
+          text-align: center;
+          padding: 0.75rem;
+          border-style: dashed;
+
+          .pub-placeholder-venue {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--global-theme-color);
+            letter-spacing: 0.01em;
+          }
+
+          .pub-placeholder-year {
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: var(--global-text-color-muted);
+          }
+        }
+      }
+
+      .title {
+        font-family: v.$font-family-display;
+        font-weight: 600;
+        font-size: 1.06rem;
+        line-height: 1.38;
+        letter-spacing: -0.012em;
+        margin-bottom: 0.28rem;
+
+        a.pub-title-link {
+          color: var(--global-heading-color);
+          text-decoration: none;
+          transition: color v.$transition-fast;
+
+          &:hover,
+          &:focus {
+            color: var(--global-gold-color) !important;
+            text-decoration: underline;
+            text-decoration-color: var(--global-gold-color);
+            text-underline-offset: 3px;
+          }
+        }
+      }
+
+      .author {
+        font-family: v.$font-family-sans;
+        font-size: 0.92rem;
+        line-height: 1.54;
+        color: var(--global-text-color-muted);
+
+        > em {
+          font-family: v.$font-family-display;
+          font-weight: 700;
+          color: var(--global-heading-color);
+          border-bottom: 1.5px solid var(--global-theme-color);
+          font-style: normal;
+        }
+      }
+
+      .periodical {
+        font-family: v.$font-family-sans;
+        font-size: 0.91rem;
+        color: var(--global-text-color-muted);
+        margin-top: 0.22rem;
+
+        em {
+          color: var(--global-text-color);
+          font-style: italic;
+        }
+
+        strong {
+          font-family: v.$font-family-display;
+          font-weight: 600;
+          color: var(--global-heading-color);
+        }
+      }
+
+      .pub-honor {
+        font-family: v.$font-family-display;
+        font-size: 0.84rem;
+        font-style: italic;
+        font-weight: 600;
+        color: var(--global-gold-color);
+        margin-top: 0.3rem;
+
+        a {
+          color: var(--global-theme-color);
+          text-decoration: underline;
+          text-underline-offset: 2px;
+
+          &:hover,
+          &:focus {
+            color: var(--global-gold-color);
+            text-decoration-color: var(--global-gold-color);
+          }
+        }
+      }
+
+      .pub-note {
+        font-size: 0.82rem;
+        font-style: italic;
+        color: var(--global-text-color-muted);
+        margin-top: 0.25rem;
+      }
+
+      .links {
+        margin-top: 0.55rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+
+        a.btn {
+          font-family: v.$font-family-display;
+          font-size: 0.74rem;
+          font-weight: 600;
+          letter-spacing: 0.03em;
+          border-radius: v.$radius-sm;
+          color: var(--global-text-color);
+          border: 1px solid var(--global-card-border);
+          background: var(--global-card-bg-color);
+          padding: 0.22rem 0.65rem;
+          margin: 0;
+          transition: background-color v.$transition-fast, color v.$transition-fast, border-color v.$transition-fast;
+
+          &:hover,
+          &:focus {
+            color: var(--global-gold-color);
+            background-color: var(--global-gold-tint);
+            border-color: var(--global-gold-color);
+            text-decoration: none;
+          }
+        }
+
+        .pub-topic-tags {
+          display: inline-flex;
+          flex-wrap: wrap;
+          gap: 0.3rem;
+          margin-left: 0.3rem;
+        }
+
+        .pub-topic-pill {
+          font-size: 0.7rem;
+          font-weight: 600;
+          padding: 0.18rem 0.55rem;
+          border-radius: v.$radius-pill;
+          background: var(--global-chip-bg);
+          color: var(--global-chip-text);
+          letter-spacing: 0.01em;
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _includes/footer.liquid
     upstream_sha256: 65219faad5445eb4456649d77921acd07845875bbcad4fb8f33b12b3d52d96d2
-    local_sha256: cf0830283754e316995ffe630952b4c6aff186edf7f6fc3ac9f297ecc4eee6c5
+    local_sha256: 4d03fba61bd39e42c8077e3d4730245312dad31dee422486658330d4be3eb4b5
     acknowledged_at: '2026-11-29'
   _includes/header.liquid:
     owner: al_folio_core
@@ -27,14 +27,14 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _layouts/bib.liquid
     upstream_sha256: f3c547969ef76219ca1eb21df09dce5a3daf32a1f491b1586f68e3213fa35f53
-    local_sha256: 4b9d92809af51035af5247a2bd1acff3fda379e076aec6e70d704a3178a96d0b
+    local_sha256: 4d1dc6a44e6e3abc79ce19df2dc6100267404b3dc42a09d1290641b709f99115
     acknowledged_at: '2026-11-29'
   _layouts/cv.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _layouts/cv.liquid
     upstream_sha256: c586e8051e785b492a0f4452c4e06798d47a8c363d29487e48de4fcd9851700e
-    local_sha256: c1d90d769aae2bce061c004cc1b62ee1bede5027080ccb25ea8a2ec778433d15
+    local_sha256: 54d63145bca403c7a834fdc31c26feec59226279b4d0b74351f554b93d64e55e
     acknowledged_at: '2026-11-29'
   _layouts/default.liquid:
     owner: al_folio_core
@@ -62,12 +62,12 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _sass/_variables.scss
     upstream_sha256: 8a6b3e6a2dfcda6c7973dc7b19872f02d66d6c78bac677fc2dff0e272b3ebc84
-    local_sha256: 4e12c005ba55738410884553b467044db45044bfae1293c89131145ae9dcdeb3
+    local_sha256: 41e9a1dc4678b4f54bad239e01c43ed038e4881366fa126df62222a0a26f04c1
     acknowledged_at: '2026-11-29'
   assets/css/main.scss:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: assets/css/main.scss
     upstream_sha256: 437c6c911c596391413e435dc0ea7095e682e85c572c1fd3fff69f9597455b3e
-    local_sha256: 0b98731a5ad7ac2fb1e62c1bbc018ad76fe2674d9242ff3385d51ec248066d43
+    local_sha256: 6b808870992ce95f72c97ee2f49ed3ae4417b4326202283bffcc060173ababd9
     acknowledged_at: '2026-11-29'
