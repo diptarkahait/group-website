@@ -64,7 +64,7 @@ Then open **http://127.0.0.1:4000/group-website/** in your browser (live-reloads
    - **Co-first authors:** Append `*` to each co-first author's last name (`Smith*, J. and Doe*, A.`).
    - **Corresponding authors:** Comma-separated last names in `corresponding = {Hait, Berkelbach}` (renders a gold envelope icon).
    - **TOC graphic:** Place a ~16:9 PNG/JPG in `assets/img/publication_preview/<key>.png` and set `preview = {publication_preview/<key>.png}`. Omit `preview` to show a clean venue/year placeholder card.
-   - **Categories:** Use slugs from `_data/publications.yml` (`wavefunction-theory`, `dft`, `excited-state`, `quantum-computing`, `machine-learning`, `synthetic-chemistry`).
+   - **Categories:** Use slugs from `_data/publications.yml` (`wavefunction-theory`, `dft`, `excited-states`, `xray-spectroscopy`, `catalysis`, `machine-learning`, `quantum-algorithms`, `software`).
    - **Preprints / open access:** Use `arxiv = {YYMM.NNNNN}`, `chemrxiv = {https://...}`, and/or `open_access = {https://...}` (PMC, eScholarship, MIT DSpace, and OSTI labels are auto-detected).
    - **Selected papers on Home:** Set `selected = {true}` (restricted to papers where Dip is (co-)first or corresponding author).
 

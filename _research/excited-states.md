@@ -6,8 +6,8 @@ order: 1
 img: /assets/img/research/excited_states.png
 img_caption: Excited-state potential energy surfaces and nonadiabatic relaxation through a conical intersection.
 summary: Developing accurate, efficient electronic structure methods for excited-state dynamics, conical intersections, and core-level spectroscopy.
-pub_topic: excited-state
-pub_topic_label: Excited State
+pub_topic: excited-states
+pub_topic_label: Excited States
 ---
 
 Electronic excited states play a key role in the photophysics and photochemistry of chemical systems. The non-aufbau electronic configurations of electronic excited states make their simulation considerably more challenging than that of the ground state, which is a minimum of energy with respect to electronic degrees of freedom. This is especially the case for structures far away from the ground state equilibrium geometry (the "Franck-Condon region"), which are readily accessed by photoprocesses.

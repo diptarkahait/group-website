@@ -242,8 +242,8 @@ input.bibsearch-form-input {
   }
 
   &.pub-numbered ol.bibliography li .pub-entry {
-    grid-template-columns: 48px 205px minmax(0, 1fr);
-    gap: 0.75rem 1.2rem;
+    grid-template-columns: 44px 205px minmax(0, 1fr);
+    gap: 0.7rem 1.15rem;
 
     @media (max-width: 640px) {
       grid-template-columns: 1fr;
@@ -252,9 +252,9 @@ input.bibsearch-form-input {
 
   .pub-num-col {
     font-family: v.$font-family-display;
-    font-size: 1.38rem;
+    font-size: 1.2rem;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.25;
     font-variant-numeric: tabular-nums;
     color: var(--global-theme-color);
     text-align: right;
@@ -371,10 +371,10 @@ input.bibsearch-form-input {
       .title {
         font-family: v.$font-family-display;
         font-weight: 600;
-        font-size: 1.06rem;
-        line-height: 1.38;
+        font-size: 0.99rem;
+        line-height: 1.36;
         letter-spacing: -0.012em;
-        margin-bottom: 0.28rem;
+        margin-bottom: 0.24rem;
 
         a.pub-title-link {
           color: var(--global-heading-color);
@@ -393,8 +393,8 @@ input.bibsearch-form-input {
 
       .author {
         font-family: v.$font-family-sans;
-        font-size: 0.92rem;
-        line-height: 1.54;
+        font-size: 0.87rem;
+        line-height: 1.5;
         color: var(--global-text-color-muted);
 
         > em {
@@ -408,9 +408,9 @@ input.bibsearch-form-input {
 
       .periodical {
         font-family: v.$font-family-sans;
-        font-size: 0.96rem;
+        font-size: 0.88rem;
         color: var(--global-text-color-muted);
-        margin-top: 0.24rem;
+        margin-top: 0.2rem;
 
         em {
           color: var(--global-text-color);
@@ -426,11 +426,11 @@ input.bibsearch-form-input {
 
       .pub-honor {
         font-family: v.$font-family-display;
-        font-size: 0.84rem;
+        font-size: 0.8rem;
         font-style: italic;
         font-weight: 600;
         color: var(--global-gold-color);
-        margin-top: 0.3rem;
+        margin-top: 0.26rem;
 
         a {
           color: var(--global-theme-color);
@@ -446,10 +446,10 @@ input.bibsearch-form-input {
       }
 
       .pub-note {
-        font-size: 0.82rem;
+        font-size: 0.78rem;
         font-style: italic;
         color: var(--global-text-color-muted);
-        margin-top: 0.25rem;
+        margin-top: 0.22rem;
       }
 
       .links {

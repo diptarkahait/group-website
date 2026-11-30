@@ -8,11 +8,15 @@ topics:
     label: Wavefunction Theory
   - slug: dft
     label: DFT
-  - slug: excited-state
-    label: Excited State
-  - slug: quantum-computing
-    label: Quantum Computing
+  - slug: excited-states
+    label: Excited States
+  - slug: xray-spectroscopy
+    label: X-ray Spectroscopy
+  - slug: catalysis
+    label: Catalysis
   - slug: machine-learning
     label: Machine Learning
-  - slug: synthetic-chemistry
-    label: Synthetic Chemistry
+  - slug: quantum-algorithms
+    label: Quantum Algorithms
+  - slug: software
+    label: Software
