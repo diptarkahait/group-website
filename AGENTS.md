@@ -7,7 +7,7 @@ This repository is the **Hait Group** website (Prof. Diptarka Hait, Department o
 - **Single source of truth (`_data/`):**
   - `_data/site.yml` — group identity, Columbia address, contact email, external links, CV PDF path, and `/team/#join` recruiting copy.
   - `_data/people.yml` — group roster (PI + role categories + photo credits).
-  - `_data/publications.yml` — 8 publication topic categories (`slug` + `label`) driving both `/publications/` filter buttons and paper topic pills.
+  - `_data/publications.yml` — 9 publication topic categories (`slug` + `label`) driving both `/publications/` filter buttons and paper topic pills.
   - `_data/cv.yml` — executive CV summary rendered on `/cv/`.
 - **Content collections:**
   - `_bibliography/papers.bib` — all publications (`jekyll-scholar`, rendered via `_layouts/bib.liquid` + `assets/js/pub_filter.js`).

@@ -12,6 +12,8 @@ topics:
     label: Excited States
   - slug: xray-spectroscopy
     label: X-ray Spectroscopy
+  - slug: quantum-dynamics
+    label: Quantum Dynamics
   - slug: catalysis
     label: Catalysis
   - slug: machine-learning

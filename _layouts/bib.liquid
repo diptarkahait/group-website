@@ -152,8 +152,10 @@
           {%- assign oa_label = 'PMC' -%}
         {%- elsif entry.open_access contains 'escholarship.org' -%}
           {%- assign oa_label = 'eScholarship' -%}
-        {%- elsif entry.open_access contains 'hdl.handle.net/1721.1' -%}
+        {%- elsif entry.open_access contains 'hdl.handle.net/1721.1' or entry.open_access contains 'dspace.mit.edu' -%}
           {%- assign oa_label = 'MIT DSpace' -%}
+        {%- elsif entry.open_access contains 'par.nsf.gov' -%}
+          {%- assign oa_label = 'NSF PAR' -%}
         {%- elsif entry.open_access contains 'osti.gov' -%}
           {%- assign oa_label = 'OSTI' -%}
         {%- endif -%}
