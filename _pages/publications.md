@@ -7,7 +7,22 @@ nav_order: 3
 wide: true
 ---
 
-<div class="pub-layout">
+<div class="pub-layout-3col">
+  <aside class="pub-topics-rail" aria-label="Filter publications by topic">
+    <div class="pub-rail-heading">
+      <span>Topics</span>
+      <button type="button" class="pub-clear-btn pub-hidden" data-clear="topic">Clear</button>
+    </div>
+    <div class="pub-filter" role="group" aria-label="Filter publications by topic">
+      {% for topic in site.data.publications.topics %}
+        <button type="button" class="pub-side-btn" data-topic="{{ topic.slug }}">
+          <span class="pub-side-label">{{ topic.label }}</span>
+          <span class="pub-side-count"></span>
+        </button>
+      {% endfor %}
+    </div>
+  </aside>
+
   <div class="pub-main">
     {% include pub_legend.liquid variant="publications" %}
     <div class="publications">
@@ -15,29 +30,12 @@ wide: true
     </div>
   </div>
 
-  <aside class="pub-sidebar" aria-label="Filter publications">
-    <div class="pub-sidebar-section">
-      <div class="pub-sidebar-heading">
-        <span>Topics</span>
-        <button type="button" class="pub-clear-btn pub-hidden" data-clear="topic">Clear</button>
-      </div>
-      <div class="pub-filter" role="group" aria-label="Filter publications by topic">
-        {% for topic in site.data.publications.topics %}
-          <button type="button" class="pub-side-btn" data-topic="{{ topic.slug }}">
-            <span class="pub-side-label">{{ topic.label }}</span>
-            <span class="pub-side-count"></span>
-          </button>
-        {% endfor %}
-      </div>
+  <aside class="pub-year-rail" aria-label="Filter publications by year">
+    <div class="pub-rail-heading">
+      <span>Year</span>
+      <button type="button" class="pub-clear-btn pub-hidden" data-clear="year">Clear</button>
     </div>
-
-    <div class="pub-sidebar-section">
-      <div class="pub-sidebar-heading">
-        <span>Year</span>
-        <button type="button" class="pub-clear-btn pub-hidden" data-clear="year">Clear</button>
-      </div>
-      <div class="pub-year-filter" role="group" aria-label="Filter publications by year"></div>
-    </div>
+    <nav class="pub-year-jump pub-year-filter" role="group" aria-label="Filter publications by year"></nav>
   </aside>
 </div>
 

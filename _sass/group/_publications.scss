@@ -79,60 +79,40 @@
   display: none !important;
 }
 
-// Two-column layout: main bibliography + sticky vertical Topics & Year sidebar
+// Three-column layout: sticky Topics (left) | Papers (center) | sticky Year (right)
 
-.pub-layout {
+.pub-layout-3col {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 224px;
-  gap: 2.25rem;
+  grid-template-columns: 204px minmax(0, 1fr) 88px;
+  gap: 2rem;
   align-items: start;
+  width: min(1280px, calc(100vw - 3rem));
+  margin-left: calc(50% - min(640px, calc(50vw - 1.5rem)));
 
-  @media (max-width: 960px) {
+  @media (max-width: 1080px) {
+    grid-template-columns: minmax(0, 1fr) 86px;
+    width: auto;
+    margin-left: 0;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 780px) {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1.15rem;
   }
 }
 
-.pub-sidebar {
-  position: sticky;
-  top: 86px;
-  max-height: calc(100vh - 104px);
-  overflow-y: auto;
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--global-divider-color);
-  display: flex;
-  flex-direction: column;
-  gap: 1.45rem;
-
-  @media (max-width: 960px) {
-    position: static;
-    order: -1;
-    max-height: none;
-    overflow: visible;
-    padding-left: 0;
-    padding-bottom: 1.1rem;
-    border-left: none;
-    border-bottom: 1px solid var(--global-divider-color);
-    gap: 1rem;
-  }
-}
-
-.pub-sidebar-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.pub-sidebar-heading {
+.pub-rail-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-family: v.$font-family-display;
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--global-text-color-muted);
+  margin-bottom: 0.55rem;
 }
 
 .pub-clear-btn {
@@ -152,12 +132,30 @@
   }
 }
 
+// Left sticky vertical Topics panel ------------------------------------------
+
+.pub-topics-rail {
+  position: sticky;
+  top: 88px;
+  padding-right: 1rem;
+  border-right: 1px solid var(--global-divider-color);
+
+  @media (max-width: 1080px) {
+    position: static;
+    grid-column: 1 / -1;
+    padding-right: 0;
+    padding-bottom: 0.85rem;
+    border-right: none;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+}
+
 .pub-filter {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.22rem;
 
-  @media (max-width: 960px) {
+  @media (max-width: 1080px) {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0.35rem;
@@ -168,9 +166,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.45rem;
   width: 100%;
-  padding: 0.36rem 0.62rem;
+  padding: 0.36rem 0.6rem;
   border-radius: 7px;
   border: 1px solid transparent;
   background: transparent;
@@ -183,7 +181,7 @@
   transition: background-color v.$transition-fast, color v.$transition-fast, border-color v.$transition-fast, opacity v.$transition-fast;
 
   .pub-side-count {
-    font-size: 0.73rem;
+    font-size: 0.72rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: var(--global-text-color-muted);
@@ -215,10 +213,10 @@
   }
 
   &.is-empty {
-    opacity: 0.42;
+    opacity: 0.4;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1080px) {
     width: auto;
     border-color: var(--global-card-border);
     background: var(--global-surface-subtle);
@@ -227,53 +225,89 @@
   }
 }
 
-.pub-year-filter {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.32rem;
+// Right sticky vertical Year rail (sleek single-column track) ----------------
 
-  @media (max-width: 960px) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
+.pub-year-rail {
+  position: sticky;
+  top: 88px;
+
+  .pub-rail-heading {
+    padding-left: 0.78rem;
+  }
+
+  @media (max-width: 780px) {
+    position: static;
+    order: -1;
+
+    .pub-rail-heading {
+      padding-left: 0;
+    }
   }
 }
 
-.pub-year-btn {
-  font-family: v.$font-family-display;
-  font-size: 0.83rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  padding: 0.3rem 0.45rem;
-  border-radius: v.$radius-sm;
-  border: 1px solid var(--global-card-border);
-  background: var(--global-surface-subtle);
-  color: var(--global-text-color);
-  cursor: pointer;
-  transition: background-color v.$transition-fast, color v.$transition-fast, border-color v.$transition-fast, opacity v.$transition-fast;
+.pub-year-jump {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.14rem;
+  border-left: 2px solid var(--global-divider-color);
+  padding-left: 0;
 
-  &:hover,
-  &:focus-visible {
-    color: var(--global-gold-color);
-    border-color: var(--global-gold-color);
-    background: var(--global-gold-tint);
-    outline: none;
+  .pub-year-link {
+    font-family: v.$font-family-display;
+    font-size: 0.92rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+    padding: 0.3rem 0.55rem 0.3rem 0.78rem;
+    margin-left: -2px;
+    border: none;
+    border-left: 2px solid transparent;
+    border-radius: 0 v.$radius-sm v.$radius-sm 0;
+    background: transparent;
+    color: var(--global-text-color-muted);
+    cursor: pointer;
+    transition: color v.$transition-fast, border-left-color v.$transition-fast, background-color v.$transition-fast, opacity v.$transition-fast;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-gold-color);
+      border-left-color: var(--global-gold-color);
+      background: var(--global-gold-tint);
+      outline: none;
+    }
+
+    &.active {
+      color: var(--global-theme-color);
+      font-weight: 700;
+      border-left-color: var(--global-theme-color);
+      background: var(--global-surface-subtle);
+    }
+
+    &.is-empty {
+      opacity: 0.36;
+    }
   }
 
-  &.active {
-    background: var(--global-theme-color);
-    border-color: var(--global-theme-color);
-    color: var(--global-hover-text-color);
-    font-weight: 700;
-  }
+  @media (max-width: 780px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.4rem;
+    border-left: none;
 
-  &.is-empty {
-    opacity: 0.38;
-  }
+    .pub-year-link {
+      margin-left: 0;
+      padding: 0.24rem 0.6rem;
+      border-left: none;
+      border: 1px solid var(--global-card-border);
+      border-radius: v.$radius-sm;
+      background: var(--global-surface-subtle);
 
-  @media (max-width: 960px) {
-    padding: 0.24rem 0.62rem;
+      &.active {
+        border-color: var(--global-theme-color);
+      }
+    }
   }
 }
 

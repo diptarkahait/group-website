@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "pub-year-btn";
+      btn.className = "pub-year-link";
       btn.setAttribute("data-year", yr);
       btn.textContent = yr;
       btn.addEventListener("click", function () {
