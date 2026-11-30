@@ -56,34 +56,26 @@
                     {{- p.title }}
                     <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i>
                   </a>
-                  <ul class="nav-dropdown-menu" role="menu">
+                  <div class="nav-dropdown-menu" role="menu">
                     {% if is_research %}
-                      <li role="none">
-                        <a role="menuitem" class="nav-dropdown-item{% if page.url == '/research/' %} active{% endif %}" href="{{ '/research/' | relative_url }}">
-                          Overview
-                        </a>
-                      </li>
-                      <li class="nav-dropdown-divider" role="separator"></li>
+                      <a role="menuitem" class="nav-dropdown-item{% if page.url == '/research/' %} active{% endif %}" href="{{ '/research/' | relative_url }}">
+                        Overview
+                      </a>
+                      <div class="nav-dropdown-divider" role="separator"></div>
                       {% for area in research_areas %}
-                        <li role="none">
-                          <a role="menuitem" class="nav-dropdown-item{% if page.url == area.url %} active{% endif %}" href="{{ area.url | relative_url }}">
-                            {{ area.title }}
-                          </a>
-                        </li>
+                        <a role="menuitem" class="nav-dropdown-item{% if page.url == area.url %} active{% endif %}" href="{{ area.url | relative_url }}">
+                          {{ area.title }}
+                        </a>
                       {% endfor %}
                     {% elsif is_team %}
-                      <li role="none">
-                        <a role="menuitem" class="nav-dropdown-item{% if page.url == '/team/pi/' %} active{% endif %}" href="{{ '/team/pi/' | relative_url }}">
-                          Principal Investigator
-                        </a>
-                      </li>
-                      <li role="none">
-                        <a role="menuitem" class="nav-dropdown-item{% if page.url == '/team/graduate-students/' %} active{% endif %}" href="{{ '/team/graduate-students/' | relative_url }}">
-                          Graduate Students
-                        </a>
-                      </li>
+                      <a role="menuitem" class="nav-dropdown-item{% if page.url == '/team/pi/' %} active{% endif %}" href="{{ '/team/pi/' | relative_url }}">
+                        Principal Investigator
+                      </a>
+                      <a role="menuitem" class="nav-dropdown-item{% if page.url == '/team/graduate-students/' %} active{% endif %}" href="{{ '/team/graduate-students/' | relative_url }}">
+                        Graduate Students
+                      </a>
                     {% endif %}
-                  </ul>
+                  </div>
                 </li>
               {% else %}
                 <li class="nav-item {% if page.url contains parent_link %}active{% endif %}">
