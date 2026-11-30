@@ -38,7 +38,7 @@
 
     .cv-row {
       display: grid;
-      grid-template-columns: 148px minmax(0, 1fr);
+      grid-template-columns: 168px minmax(0, 1fr);
       gap: 0.5rem 1.5rem;
       padding: 0.9rem 0;
       border-bottom: 1px solid var(--global-divider-color);
@@ -156,7 +156,7 @@
 
   .news-item {
     display: grid;
-    grid-template-columns: 124px minmax(0, 1fr);
+    grid-template-columns: 144px minmax(0, 1fr);
     gap: 0.4rem 1.25rem;
     padding: 0.85rem 0;
     border-bottom: 1px solid var(--global-divider-color);
