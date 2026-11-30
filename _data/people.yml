@@ -18,16 +18,18 @@ members:
   - id: hait
     name: Diptarka Hait
     role: pi
-    title: Assistant Professor of Chemistry, Columbia University · Associate Research Scientist, Flatiron Institute
+    affiliations:
+      - Assistant Professor of Chemistry, Columbia University
+      - Associate Research Scientist, Flatiron Institute
     office: 609 Havemeyer Hall
     email: diptarka.hait@columbia.edu
     photo: diptarka_hait.jpg
-    photo_credit: "Photo: Ann Hermes/Simons Foundation"
+    photo_credit: "Photo: Ann Hermes<br>Simons Foundation"
     home_bio: >
       Dip is an Assistant Professor in the Department of Chemistry at Columbia University and an
       Associate Research Scientist at the Initiative for Computational Catalysis at the Flatiron Institute.
       He received his S.B. in chemistry and physics from MIT, his Ph.D. in chemistry from UC Berkeley,
-      and was a Stanford Science Fellow prior to starting the Hait Group at Columbia.
+      and was a Stanford Science Fellow before starting the Hait Group.
     blurb: >
       Dip is an Assistant Professor in the <a href="https://www.chem.columbia.edu/content/diptarka-hait-0">Department of Chemistry at Columbia University</a>,
       and an Associate Research Scientist at the <a href="https://www.simonsfoundation.org/people/diptarka-hait">Initiative for Computational Catalysis at the Flatiron Institute</a>.

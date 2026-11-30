@@ -21,11 +21,14 @@ wide: true
       src="{{ '/assets/img/people/diptarka_hait.jpg' | relative_url }}"
       alt="Portrait of Diptarka Hait"
     >
-    <figcaption class="portrait-credit">Photo: Ann Hermes/Simons Foundation</figcaption>
+    <figcaption class="portrait-credit">Photo: Ann Hermes<br>Simons Foundation</figcaption>
   </figure>
   <div>
     <h3 class="pi-feature-name">Diptarka Hait</h3>
-    <div class="pi-feature-title">Assistant Professor of Chemistry, Columbia University · Associate Research Scientist, Flatiron Institute</div>
+    <div class="pi-feature-title">
+      <span class="pi-affil-line">Assistant Professor of Chemistry, Columbia University</span>
+      <span class="pi-affil-line">Associate Research Scientist, Flatiron Institute</span>
+    </div>
     <div class="pi-feature-meta">
       <span><i class="fa-solid fa-location-dot"></i> {{ s.office }}</span>
       <span><i class="fa-solid fa-envelope"></i> <a href="mailto:{{ s.email }}">{{ s.email }}</a></span>

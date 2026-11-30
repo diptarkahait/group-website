@@ -14,7 +14,15 @@
     </figure>
     <div>
       <h3 class="pi-feature-name">{{ pi.name }}</h3>
-      <div class="pi-feature-title">{{ pi.title }}</div>
+      <div class="pi-feature-title">
+        {% if pi.affiliations %}
+          {% for affil in pi.affiliations %}
+            <span class="pi-affil-line">{{ affil }}</span>
+          {% endfor %}
+        {% else %}
+          {{ pi.title }}
+        {% endif %}
+      </div>
       <div class="pi-feature-meta">
         <span><i class="fa-solid fa-location-dot"></i> {{ pi.office }}</span>
         <span><i class="fa-solid fa-envelope"></i> <a href="mailto:{{ pi.email }}">{{ pi.email }}</a></span>

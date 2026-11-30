@@ -59,6 +59,12 @@ h6 {
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--global-heading-color);
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 h1 {
@@ -128,6 +134,7 @@ strong {
     font-size: v.$text-lede;
     line-height: 1.6;
     color: var(--global-text-color-muted);
+    text-wrap: balance;
     margin-bottom: 0;
   }
 }

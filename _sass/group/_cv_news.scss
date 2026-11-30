@@ -38,8 +38,8 @@
 
     .cv-row {
       display: grid;
-      grid-template-columns: 184px minmax(0, 1fr);
-      gap: 0.5rem 1.5rem;
+      grid-template-columns: 172px minmax(0, 1fr);
+      gap: 0.5rem 1.35rem;
       padding: 0.9rem 0;
       border-bottom: 1px solid var(--global-divider-color);
 
@@ -114,11 +114,16 @@
       }
 
       .cv-item-inline-org {
+        display: inline-block;
         font-family: v.$font-family-sans;
         font-weight: 500;
         font-style: italic;
         color: var(--global-text-color-muted);
         margin-left: 0.25rem;
+
+        @media (max-width: 560px) {
+          display: inline;
+        }
       }
     }
 
@@ -189,5 +194,6 @@
     font-family: v.$font-family-sans;
     font-size: v.$text-body;
     line-height: 1.64;
+    text-wrap: pretty;
   }
 }

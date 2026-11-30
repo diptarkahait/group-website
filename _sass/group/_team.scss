@@ -63,8 +63,14 @@
     font-style: italic;
     font-size: 0.98rem;
     font-weight: 500;
+    line-height: 1.48;
     color: var(--global-theme-color);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.8rem;
+
+    .pi-affil-line {
+      display: block;
+      color: inherit;
+    }
   }
 
   .pi-feature-meta {

@@ -68,7 +68,15 @@ layout: default
         </figure>
         <div class="group-highlight-body">
           <h3>{{ pi.name }}</h3>
-          <div class="pi-role">{{ pi.title }}</div>
+          <div class="pi-role">
+            {% if pi.affiliations %}
+              {% for affil in pi.affiliations %}
+                <span class="pi-affil-line">{{ affil }}</span>
+              {% endfor %}
+            {% else %}
+              {{ pi.title }}
+            {% endif %}
+          </div>
           <p>{{ pi.home_bio | default: pi.blurb }}</p>
           <div class="group-highlight-actions">
             <a class="btn-pill btn-pill-outline btn-pill-sm" href="{{ '/team/' | relative_url }}">Meet the Team</a>
