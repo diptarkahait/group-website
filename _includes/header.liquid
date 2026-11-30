@@ -69,10 +69,14 @@
                       {% endfor %}
                     {% elsif is_team %}
                       <a role="menuitem" class="nav-dropdown-item{% if page.url == '/team/pi/' %} active{% endif %}" href="{{ '/team/pi/' | relative_url }}">
-                        Principal Investigator
+                        PI
                       </a>
                       <a role="menuitem" class="nav-dropdown-item{% if page.url == '/team/graduate-students/' %} active{% endif %}" href="{{ '/team/graduate-students/' | relative_url }}">
                         Graduate Students
+                      </a>
+                      <div class="nav-dropdown-divider" role="separator"></div>
+                      <a role="menuitem" class="nav-dropdown-item" href="{{ '/team/' | relative_url }}#join">
+                        Join Us
                       </a>
                     {% endif %}
                   </div>
