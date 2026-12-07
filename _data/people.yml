@@ -51,11 +51,12 @@ members:
     photo: haobo_ling.jpg
     blurb: >
       Haobo Ling joined the Hait Group at Columbia University as a Ph.D. student in Chemical Physics in Fall 2026.
-      He earned his B.S. in Chemistry from Nanjing University in 2026 and previously conducted theoretical chemistry
-      research at UC Berkeley and ByteDance Seed. His research interests lie at the intersection of electronic
-      structure theory, GPU-accelerated quantum chemistry software, and machine learning for chemistry. Outside the
-      lab, Haobo enjoys traveling, exploring New York City, discovering local coffee shops, and catching Broadway
-      musicals. He is also an avid fan of grand strategy video games, having logged serious hours on Steam.
+      His research interests lie at the intersection of electronic structure theory, GPU-accelerated quantum
+      chemistry software, and machine learning for chemistry. He earned his B.S. in Chemistry from Nanjing
+      University in 2026 and previously conducted theoretical chemistry research at UC Berkeley and ByteDance Seed.
+      Outside the lab, Haobo enjoys traveling, exploring New York City, discovering local coffee shops, and
+      catching Broadway musicals. He is also an avid fan of grand strategy video games, having logged serious hours
+      on Steam.
     links:
       cv: /assets/pdf/haobo_ling_cv.pdf
       scholar: 8bnJsCAAAAAJ

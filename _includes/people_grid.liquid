@@ -10,7 +10,7 @@
     {%- endif -%}
     <div class="person-card{% if is_grid %} person-card--compact{% endif %}" id="{{ person.id }}">
       {% if is_grid %}
-        <div class="person-card-top">
+        <div class="person-card-header">
           <figure class="person-card-media">
             {%- if person.photo and person.photo != '' -%}
               <img
@@ -29,51 +29,53 @@
               <figcaption class="portrait-credit">{{ person.photo_credit }}</figcaption>
             {%- endif -%}
           </figure>
-          <h3 class="person-card-name">
-            {%- if person.links.website -%}
-              <a href="{{ person.links.website }}">{{ person.name }}</a>
-            {%- else -%}
-              {{ person.name }}
+          <div class="person-card-heading">
+            <h3 class="person-card-name">
+              {%- if person.links.website -%}
+                <a href="{{ person.links.website }}">{{ person.name }}</a>
+              {%- else -%}
+                {{ person.name }}
+              {%- endif -%}
+            </h3>
+            {%- if person.title and person.title != '' -%}
+              <div class="person-card-title">{{ person.title }}</div>
             {%- endif -%}
-          </h3>
-          {%- if person.title and person.title != '' -%}
-            <div class="person-card-title">{{ person.title }}</div>
-          {%- endif -%}
-          {%- if person.office or person_email -%}
-            <div class="person-card-meta">
-              {%- if person.office -%}
-                <span><i class="fa-solid fa-location-dot"></i> {{ person.office }}</span>
-              {%- endif -%}
-              {%- if person_email -%}
-                <span><i class="fa-solid fa-envelope"></i> <a href="mailto:{{ person_email }}">{{ person_email }}</a></span>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
+            {%- if person.office or person_email -%}
+              <div class="person-card-meta">
+                {%- if person.office -%}
+                  <span><i class="fa-solid fa-location-dot"></i> {{ person.office }}</span>
+                {%- endif -%}
+                {%- if person_email -%}
+                  <span><i class="fa-solid fa-envelope"></i> <a href="mailto:{{ person_email }}">{{ person_email }}</a></span>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+            {%- if has_chips -%}
+              <div class="person-card-links">
+                {%- if person.links.cv -%}
+                  <a class="chip" href="{{ person.links.cv | relative_url }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
+                {%- endif -%}
+                {%- if person.links.scholar -%}
+                  <a class="chip" href="https://scholar.google.com/citations?user={{ person.links.scholar }}"><i class="ai ai-google-scholar"></i> Scholar</a>
+                {%- endif -%}
+                {%- if person.links.orcid -%}
+                  <a class="chip" href="https://orcid.org/{{ person.links.orcid }}"><i class="ai ai-orcid"></i> ORCID</a>
+                {%- endif -%}
+                {%- if person.links.linkedin -%}
+                  <a class="chip" href="{{ person.links.linkedin }}"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                {%- endif -%}
+                {%- if person.links.github -%}
+                  <a class="chip" href="https://github.com/{{ person.links.github }}"><i class="fa-brands fa-github"></i> GitHub</a>
+                {%- endif -%}
+                {%- if person.links.website -%}
+                  <a class="chip" href="{{ person.links.website }}"><i class="fa-solid fa-globe"></i> Website</a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
         </div>
         {%- if person.blurb -%}
           <div class="person-card-bio">{{ person.blurb }}</div>
-        {%- endif -%}
-        {%- if has_chips -%}
-          <div class="person-card-links">
-            {%- if person.links.cv -%}
-              <a class="chip" href="{{ person.links.cv | relative_url }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
-            {%- endif -%}
-            {%- if person.links.scholar -%}
-              <a class="chip" href="https://scholar.google.com/citations?user={{ person.links.scholar }}"><i class="ai ai-google-scholar"></i> Google Scholar</a>
-            {%- endif -%}
-            {%- if person.links.orcid -%}
-              <a class="chip" href="https://orcid.org/{{ person.links.orcid }}"><i class="ai ai-orcid"></i> ORCID</a>
-            {%- endif -%}
-            {%- if person.links.linkedin -%}
-              <a class="chip" href="{{ person.links.linkedin }}"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-            {%- endif -%}
-            {%- if person.links.github -%}
-              <a class="chip" href="https://github.com/{{ person.links.github }}"><i class="fa-brands fa-github"></i> GitHub</a>
-            {%- endif -%}
-            {%- if person.links.website -%}
-              <a class="chip" href="{{ person.links.website }}"><i class="fa-solid fa-globe"></i> Website</a>
-            {%- endif -%}
-          </div>
         {%- endif -%}
       {% else %}
         <figure class="person-card-media">

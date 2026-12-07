@@ -236,64 +236,76 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 0;
-    padding: 1.7rem 1.65rem 1.5rem;
+    gap: 1.15rem;
+    padding: 1.55rem 1.65rem;
 
-    .person-card-top {
+    .person-card-header {
       width: 100%;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 176px minmax(0, 1fr);
+      gap: 1.25rem;
       align-items: center;
-      text-align: center;
-      margin-bottom: 1.05rem;
+
+      @media (max-width: 520px) {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
     }
 
     .person-card-media {
-      margin-bottom: 0.9rem;
+      margin: 0;
     }
 
     .person-card-photo {
-      width: 192px;
+      width: 176px;
       aspect-ratio: 1 / 1;
       border-radius: v.$radius-md;
     }
 
     .person-card-initials {
-      font-size: 2.1rem;
+      font-size: 2rem;
     }
 
     .person-card-name {
       font-size: 1.22rem;
-      margin-bottom: 0.22rem;
+      margin-bottom: 0.2rem;
     }
 
     .person-card-title {
-      font-size: 0.92rem;
-      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
     }
 
     .person-card-meta {
-      justify-content: center;
-      font-size: 0.86rem;
+      justify-content: flex-start;
+      font-size: 0.85rem;
       gap: 0.3rem 0.9rem;
-      margin-bottom: 0;
+      margin-bottom: 0.72rem;
+
+      @media (max-width: 520px) {
+        justify-content: center;
+      }
     }
 
     .person-card-bio {
       font-size: 0.94rem;
       line-height: 1.6;
-      margin-bottom: 1.15rem;
-      flex: 1 1 auto;
+      margin-bottom: 0;
     }
 
     .person-card-links {
-      justify-content: center;
-      gap: 0.24rem;
+      justify-content: flex-start;
+      gap: 0.26rem;
 
       .chip {
         font-size: 0.78rem;
-        padding: 0.34em 0.72em;
-        margin: 0.12rem 0.1rem 0.12rem 0;
+        padding: 0.34em 0.74em;
+        margin: 0.1rem 0.12rem 0.1rem 0;
+      }
+
+      @media (max-width: 520px) {
+        justify-content: center;
       }
     }
   }
