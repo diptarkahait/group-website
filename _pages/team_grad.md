@@ -27,6 +27,10 @@ wide: true
 {% if phds.size == 0 and masters.size == 0 %}
   {% include join_section.liquid %}
 {% else %}
-  <h2 class="people-role" id="join">Prospective Graduate Students</h2>
-  {% include join_section.liquid %}
+  <div class="join-contact-banner grad-join-note">
+    <span>
+      <strong>Prospective Ph.D. student?</strong> Learn how to apply or reach out on our
+      <a href="{{ '/team/' | relative_url }}#join">Joining the Group</a> page.
+    </span>
+  </div>
 {% endif %}

@@ -11,13 +11,13 @@ wide: true
 <h2 class="people-role">Principal Investigator</h2>
 {% include pi_feature.liquid %}
 
-{% for role in site.data.people.roles %}
-  {%- assign people = site.data.people.members | where: 'role', role.key -%}
-  {%- if people.size > 0 %}
-    <h2 class="people-role">{{ role.title }}</h2>
-    {% include people_grid.liquid role=role.key %}
-  {%- endif %}
-{% endfor %}
+{%- for role in site.data.people.roles -%}
+{%- assign people = site.data.people.members | where: 'role', role.key -%}
+{%- if people.size > 0 -%}
+<h2 class="people-role">{{ role.title }}</h2>
+{% include people_grid.liquid role=role.key %}
+{%- endif -%}
+{%- endfor -%}
 
 <h2 class="people-role" id="join">Joining the Group</h2>
 {% include join_section.liquid %}
