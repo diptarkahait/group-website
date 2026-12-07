@@ -15,7 +15,7 @@ wide: true
 {%- assign people = site.data.people.members | where: 'role', role.key -%}
 {%- if people.size > 0 -%}
 <h2 class="people-role">{{ role.title }}</h2>
-{% include people_grid.liquid role=role.key %}
+{% include people_grid.liquid role=role.key layout="grid" %}
 {%- endif -%}
 {%- endfor -%}
 
