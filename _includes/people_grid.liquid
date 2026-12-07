@@ -10,7 +10,7 @@
     {%- endif -%}
     <div class="person-card{% if is_grid %} person-card--compact{% endif %}" id="{{ person.id }}">
       {% if is_grid %}
-        <div class="person-card-header">
+        <div class="person-card-top">
           <figure class="person-card-media">
             {%- if person.photo and person.photo != '' -%}
               <img
@@ -29,28 +29,26 @@
               <figcaption class="portrait-credit">{{ person.photo_credit }}</figcaption>
             {%- endif -%}
           </figure>
-          <div class="person-card-heading">
-            <h3 class="person-card-name">
-              {%- if person.links.website -%}
-                <a href="{{ person.links.website }}">{{ person.name }}</a>
-              {%- else -%}
-                {{ person.name }}
+          <h3 class="person-card-name">
+            {%- if person.links.website -%}
+              <a href="{{ person.links.website }}">{{ person.name }}</a>
+            {%- else -%}
+              {{ person.name }}
+            {%- endif -%}
+          </h3>
+          {%- if person.title and person.title != '' -%}
+            <div class="person-card-title">{{ person.title }}</div>
+          {%- endif -%}
+          {%- if person.office or person_email -%}
+            <div class="person-card-meta">
+              {%- if person.office -%}
+                <span><i class="fa-solid fa-location-dot"></i> {{ person.office }}</span>
               {%- endif -%}
-            </h3>
-            {%- if person.title -%}
-              <div class="person-card-title">{{ person.title }}</div>
-            {%- endif -%}
-            {%- if person.office or person_email -%}
-              <div class="person-card-meta">
-                {%- if person.office -%}
-                  <span><i class="fa-solid fa-location-dot"></i> {{ person.office }}</span>
-                {%- endif -%}
-                {%- if person_email -%}
-                  <span><i class="fa-solid fa-envelope"></i> <a href="mailto:{{ person_email }}">{{ person_email }}</a></span>
-                {%- endif -%}
-              </div>
-            {%- endif -%}
-          </div>
+              {%- if person_email -%}
+                <span><i class="fa-solid fa-envelope"></i> <a href="mailto:{{ person_email }}">{{ person_email }}</a></span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
         </div>
         {%- if person.blurb -%}
           <div class="person-card-bio">{{ person.blurb }}</div>
@@ -104,7 +102,7 @@
               {{ person.name }}
             {%- endif -%}
           </h3>
-          {%- if person.title -%}
+          {%- if person.title and person.title != '' -%}
             <div class="person-card-title">{{ person.title }}</div>
           {%- endif -%}
           {%- if person.office or person_email -%}

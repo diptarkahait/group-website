@@ -31,6 +31,12 @@
       <div class="pi-feature-links">
         <a class="chip" href="{{ s.cv_pdf | relative_url }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
         <a class="chip" href="{{ s.links.scholar }}"><i class="ai ai-google-scholar"></i> Google Scholar</a>
+        {% if s.links.orcid and s.links.orcid != '' %}
+          <a class="chip" href="{{ s.links.orcid }}"><i class="ai ai-orcid"></i> ORCID</a>
+        {% endif %}
+        {% if s.links.linkedin and s.links.linkedin != '' %}
+          <a class="chip" href="{{ s.links.linkedin }}"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+        {% endif %}
         <a class="chip" href="{{ s.links.angew_profile }}"><i class="fa-solid fa-newspaper"></i> Angew. Chem. Profile</a>
       </div>
     </div>

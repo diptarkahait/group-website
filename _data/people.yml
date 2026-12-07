@@ -39,6 +39,7 @@ members:
     links:
       email: diptarka.hait@columbia.edu
       scholar: R2WrGKMAAAAJ
+      orcid: 0000-0003-1570-920X
       columbia: https://www.chem.columbia.edu/content/diptarka-hait-0
       flatiron: https://www.simonsfoundation.org/people/diptarka-hait
       profile: https://onlinelibrary.wiley.com/doi/epdf/10.1002/anie.202315385
@@ -46,7 +47,6 @@ members:
   - id: haobo-ling
     name: Haobo Ling
     role: phd
-    title: Ph.D. Student in Chemical Physics
     email: hl4068@columbia.edu
     photo: haobo_ling.jpg
     blurb: >
