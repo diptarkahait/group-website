@@ -16,6 +16,7 @@ body {
   font-size: 14pt; // 18.67px universal base (up from 12pt / 16px)
   font-weight: 400 !important;
   line-height: 1.64;
+  color: var(--global-text-color);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -104,11 +105,8 @@ samp {
 }
 
 p,
-em,
 div,
-li,
-span,
-strong {
+li {
   color: var(--global-text-color);
 }
 

@@ -14,7 +14,7 @@ wide: true
 </nav>
 
 <!-- Standalone PI page: edit freely without affecting the Team overview card (/team/) or Home page -->
-<div class="pi-feature" id="hait">
+<div class="pi-feature pi-feature--full" id="hait">
   <figure class="pi-feature-media">
     <img
       class="pi-feature-photo"

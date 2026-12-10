@@ -48,10 +48,11 @@ joining:
       title: Prospective Ph.D. Students
       body: >
         Apply through the <a href="https://www.chem.columbia.edu/content/admissions">Columbia Chemistry graduate program</a>
-        and mention your interest in the Hait Group in your application. Current Columbia graduate students are warmly
+        and mention your interest in the Hait Group in your application. Current Columbia graduate students are
         invited to email Dip to discuss research opportunities.
     - icon: fa-solid fa-atom
       title: Columbia Undergraduates
       body: >
         Columbia and Barnard undergraduates interested in research during the academic year or summer should reach out
-        by email with a short note describing your coursework, background, and research interests.
+        by email with a short note describing your coursework, background, and research interests. Our work is heavily
+        quantum mechanical, so an interest in mathematics and physics is strongly recommended.
