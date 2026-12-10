@@ -10,7 +10,7 @@ roles:
   - key: masters
     title: Master's Students
   - key: undergrad
-    title: Undergraduate Researchers
+    title: Undergraduate Students
   - key: visitor
     title: Visitors
 
@@ -77,6 +77,19 @@ members:
     links:
       cv: /assets/pdf/sonia_choi_cv.pdf
       linkedin: https://www.linkedin.com/in/seong-ah-choi/
+
+  - id: olin-bose
+    name: Olin Bose
+    role: undergrad
+    title: Class of 2029
+    photo: olin_bose.png
+    blurb: >
+      Olin Bose joined the Hait Group at Columbia University as an undergraduate student in Columbia College in
+      Fall 2025, and is a chemistry major in the Class of 2029. His research interests lie in charge-transfer
+      complexes and orbital modelling methods. He was a Guthikonda Research Fellow in Summer 2026. Before joining
+      the Hait Group, he did research on charge-transfer complexes in the Rovis Group. Outside the lab, Olin
+      enjoys quiz bowl competitions, writing Wikipedia articles, and following college football. Olin is an Eagle
+      Scout.
 
   # Example group member entry (uncomment and duplicate as the group grows):
   # - id: jane-doe
