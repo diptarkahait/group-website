@@ -15,14 +15,14 @@ appointments:
     location: New York, NY
     url: https://www.simonsfoundation.org/people/diptarka-hait
 
+education:
   - period: "2022–2025"
-    role: Stanford Science Fellow
+    degree: Stanford Science Fellow
     institution: Stanford University
     location: Stanford, CA
     url: https://stanfordsciencefellows.stanford.edu/people/diptarka-hait
     detail: "Host: Professor Todd Martínez"
 
-education:
   - period: "2016–2022"
     degree: Ph.D. in Chemistry
     institution: University of California, Berkeley
