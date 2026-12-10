@@ -98,17 +98,70 @@ layout: default
       </section>
     {% endif %}
 
-    {% if cv.teaching %}
+    {% if cv.teaching_columbia or cv.teaching_prior or cv.teaching %}
       <section class="cv-section" id="teaching">
         <h2 class="cv-section-title">Teaching</h2>
+        {% if cv.teaching_columbia %}
+          <h3 class="cv-subsection-title">Columbia University</h3>
+          <div class="cv-timeline cv-timeline-compact">
+            {% for item in cv.teaching_columbia %}
+              <div class="cv-row">
+                <div class="cv-date">
+                  <span class="cv-badge">{{ item.term }}</span>
+                </div>
+                <div class="cv-detail">
+                  <div class="cv-item-title">{{ item.course }}</div>
+                  {% if item.institution %}<div class="cv-item-sub">{{ item.institution }}</div>{% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% if cv.teaching_prior %}
+          <h3 class="cv-subsection-title">Pre-Professorship</h3>
+          <div class="cv-timeline cv-timeline-compact">
+            {% for item in cv.teaching_prior %}
+              <div class="cv-row">
+                <div class="cv-date">
+                  <span class="cv-teaching-inst">{{ item.institution }}</span>
+                </div>
+                <div class="cv-detail">
+                  <div class="cv-item-note cv-item-note-main">{{ item.summary }}</div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% elsif cv.teaching %}
+          <div class="cv-timeline cv-timeline-compact">
+            {% for item in cv.teaching %}
+              <div class="cv-row">
+                <div class="cv-date">
+                  <span class="cv-teaching-inst">{{ item.institution }}</span>
+                </div>
+                <div class="cv-detail">
+                  <div class="cv-item-note cv-item-note-main">{{ item.summary }}</div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    {% if cv.service %}
+      <section class="cv-section" id="service">
+        <h2 class="cv-section-title">Service</h2>
         <div class="cv-timeline cv-timeline-compact">
-          {% for item in cv.teaching %}
+          {% for item in cv.service %}
             <div class="cv-row">
               <div class="cv-date">
-                <span class="cv-teaching-inst">{{ item.institution }}</span>
+                <span class="cv-badge cv-badge-subtle">{{ item.period }}</span>
               </div>
               <div class="cv-detail">
-                <div class="cv-item-note cv-item-note-main">{{ item.summary }}</div>
+                <div class="cv-item-title">
+                  {{ item.role }}
+                  {% if item.institution %}<span class="cv-item-inline-org">&middot; {{ item.institution }}</span>{% endif %}
+                </div>
               </div>
             </div>
           {% endfor %}

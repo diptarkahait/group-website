@@ -104,10 +104,23 @@ awards:
     detail: Gold medalist (2×), Silver medalist (1×)
     url: http://www.icho-official.org/results/country_info.php?country=India
 
-teaching:
+teaching_columbia:
+  - term: "Spring 2026"
+    course: "CHEM 3080 — Physical Chemistry II: Quantum Chemistry"
+    institution: Columbia University
+
+teaching_prior:
   - institution: Stanford University
     summary: Guest lecturer for Chem 261 (Computational Chemistry, graduate level).
   - institution: UC Berkeley
     summary: Graduate Student Instructor for Chem 295 (Computational Quantum Chemistry, graduate level), Chem 120B (Physical Chemistry II), and Chem 4A (General Chemistry for chemistry majors).
   - institution: MIT
     summary: Teaching Assistant for 10.637 (Quantum Chemical Simulations, graduate level) and 5.61 (Physical Chemistry I).
+
+service:
+  - period: "2025–Present"
+    role: Graduate Admissions Committee (Member)
+    institution: Department of Chemistry, Columbia University
+  - period: "2025–Present"
+    role: Seminar Committee (Physical Chemistry)
+    institution: Department of Chemistry, Columbia University

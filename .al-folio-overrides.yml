@@ -7,67 +7,67 @@ overrides:
     upstream_path: _includes/footer.liquid
     upstream_sha256: 65219faad5445eb4456649d77921acd07845875bbcad4fb8f33b12b3d52d96d2
     local_sha256: 4d03fba61bd39e42c8077e3d4730245312dad31dee422486658330d4be3eb4b5
-    acknowledged_at: '2026-12-06'
+    acknowledged_at: '2026-12-09'
   _includes/header.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _includes/header.liquid
     upstream_sha256: c8663513baded68d9fa5fbe4d6363a976535bbe201efe5138243d0ff03101058
     local_sha256: 0d81cdb8e685d40f8e5fd76179b9a8d14e88a448ed8a02044d3512d0d8b2b645
-    acknowledged_at: '2026-12-06'
+    acknowledged_at: '2026-12-09'
   _includes/news.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _includes/news.liquid
     upstream_sha256: 2a37611539b5b3d59050cc20b8d008ca070e253d953724f6499a422e9b186f63
     local_sha256: 9f131f6c3506c09329d7768b4779dbc03b6fb1f7ddf2ba829bbb66497d6493a4
-    acknowledged_at: '2026-12-06'
+    acknowledged_at: '2026-12-09'
   _layouts/bib.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _layouts/bib.liquid
     upstream_sha256: f3c547969ef76219ca1eb21df09dce5a3daf32a1f491b1586f68e3213fa35f53
     local_sha256: c92e120422d90950e40c502c5ad951b45fd0056f47e3f1574550f878d42f8f6d
-    acknowledged_at: '2026-12-06'
+    acknowledged_at: '2026-12-09'
   _layouts/cv.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _layouts/cv.liquid
     upstream_sha256: c586e8051e785b492a0f4452c4e06798d47a8c363d29487e48de4fcd9851700e
-    local_sha256: 54d63145bca403c7a834fdc31c26feec59226279b4d0b74351f554b93d64e55e
-    acknowledged_at: '2026-12-06'
+    local_sha256: b0767a62aaccf9f42f36c0357e55cc3eac83e083039cf50ddec73ba7a45d39ef
+    acknowledged_at: '2026-12-09'
   _layouts/default.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _layouts/default.liquid
     upstream_sha256: '0871ab2e3315fc4c9dd5b9706cbd2129fcefa27003f60dfcc882f2aee23b247c'
     local_sha256: 410fac11994ebec961f4516491f837ff9f81487c7b9f1569fc41f53927c6b429
-    acknowledged_at: '2026-12-06'
+    acknowledged_at: '2026-12-09'
   _sass/_themes.scss:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _sass/_themes.scss
     upstream_sha256: b581e43dcfbf21c14f388e2b585474c886fad62f6b5a0444f7832e7f69745f1f
     local_sha256: bfd55b94532d3adea2ec90016f2496d52a9f671654b9e81c965ce3b9c7eaab91
-    acknowledged_at: '2026-12-06'
+    acknowledged_at: '2026-12-09'
   _sass/_typography.scss:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _sass/_typography.scss
     upstream_sha256: 60a42f389e7b7f4166a5e10d326458a7d896a8a94d1b2f27f50cd5f1f5131cc5
     local_sha256: 1acb086e6ffe5a38be511d2511432978c8fb2d9cf742e2bef40e14dd0085de91
-    acknowledged_at: '2026-12-06'
+    acknowledged_at: '2026-12-09'
   _sass/_variables.scss:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _sass/_variables.scss
     upstream_sha256: 8a6b3e6a2dfcda6c7973dc7b19872f02d66d6c78bac677fc2dff0e272b3ebc84
     local_sha256: 54caf3d3b849d04776841d1762a5d071eb2e9a964d247764ee90dda4aefa5a3a
-    acknowledged_at: '2026-12-06'
+    acknowledged_at: '2026-12-09'
   assets/css/main.scss:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: assets/css/main.scss
     upstream_sha256: 437c6c911c596391413e435dc0ea7095e682e85c572c1fd3fff69f9597455b3e
     local_sha256: 6b808870992ce95f72c97ee2f49ed3ae4417b4326202283bffcc060173ababd9
-    acknowledged_at: '2026-12-06'
+    acknowledged_at: '2026-12-09'
