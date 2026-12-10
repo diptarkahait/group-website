@@ -10,7 +10,7 @@ layout: default
     {% assign cv_pdf_path = page.cv_pdf | default: site.data.site.cv_pdf %}
     {% if cv_pdf_path %}
       <div class="cv-download-bar">
-        <a class="btn-pill btn-pill-primary btn-pill-sm" href="{{ cv_pdf_path | relative_url }}" target="_blank" rel="noopener noreferrer">
+        <a class="btn-pill btn-pill-primary btn-pill-sm" href="{{ cv_pdf_path | relative_url | bust_file_cache }}" target="_blank" rel="noopener noreferrer">
           <i class="fa-solid fa-file-pdf"></i> Full CV (PDF)
         </a>
       </div>
@@ -145,27 +145,6 @@ layout: default
             {% endfor %}
           </div>
         {% endif %}
-      </section>
-    {% endif %}
-
-    {% if cv.service %}
-      <section class="cv-section" id="service">
-        <h2 class="cv-section-title">Service</h2>
-        <div class="cv-timeline cv-timeline-compact">
-          {% for item in cv.service %}
-            <div class="cv-row">
-              <div class="cv-date">
-                <span class="cv-badge cv-badge-subtle">{{ item.period }}</span>
-              </div>
-              <div class="cv-detail">
-                <div class="cv-item-title">
-                  {{ item.role }}
-                  {% if item.institution %}<span class="cv-item-inline-org">&middot; {{ item.institution }}</span>{% endif %}
-                </div>
-              </div>
-            </div>
-          {% endfor %}
-        </div>
       </section>
     {% endif %}
   </article>

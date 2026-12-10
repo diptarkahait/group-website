@@ -44,21 +44,6 @@ members:
       flatiron: https://www.simonsfoundation.org/people/diptarka-hait
       profile: https://onlinelibrary.wiley.com/doi/epdf/10.1002/anie.202315385
 
-  - id: sonia-choi
-    name: Seong-ah (Sonia) Choi
-    role: phd
-    email: sc5976@columbia.edu
-    photo: sonia_choi.jpg
-    blurb: >
-      Seong-ah (Sonia) Choi is a Ph.D. student in Chemical Physics at Columbia University and has been a member of
-      the Hait Group since Fall 2026. Her research interests focus on methodological development in electronic
-      structure theory. She earned her B.S. in Chemistry from KAIST in 2026. Prior to joining Columbia, she
-      conducted research on excited-state dynamics at KAIST and RWTH Aachen University. Beyond her research, she
-      enjoys drawing and traveling.
-    links:
-      cv: /assets/pdf/sonia_choi_cv.pdf
-      linkedin: https://www.linkedin.com/in/seong-ah-choi/
-
   - id: haobo-ling
     name: Haobo Ling
     role: phd
@@ -77,6 +62,21 @@ members:
       scholar: 8bnJsCAAAAAJ
       orcid: 0009-0000-4674-2403
       linkedin: https://www.linkedin.com/in/haobo-ling-47540a336
+
+  - id: sonia-choi
+    name: Seong-ah (Sonia) Choi
+    role: phd
+    email: sc5976@columbia.edu
+    photo: sonia_choi.jpg
+    blurb: >
+      Seong-ah (Sonia) Choi is a Ph.D. student in Chemical Physics at Columbia University and has been a member of
+      the Hait Group since Fall 2026. Her research interests focus on methodological development in electronic
+      structure theory. She earned her B.S. in Chemistry from KAIST in 2026. Prior to joining Columbia, she
+      conducted research on excited-state dynamics at KAIST and RWTH Aachen University. Beyond her research, she
+      enjoys drawing and traveling.
+    links:
+      cv: /assets/pdf/sonia_choi_cv.pdf
+      linkedin: https://www.linkedin.com/in/seong-ah-choi/
 
   # Example group member entry (uncomment and duplicate as the group grows):
   # - id: jane-doe

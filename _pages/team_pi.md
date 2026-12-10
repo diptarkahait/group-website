@@ -42,7 +42,7 @@ wide: true
       </p>
     </div>
     <div class="pi-feature-links">
-      <a class="chip" href="{{ s.cv_pdf | relative_url }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
+      <a class="chip" href="{{ s.cv_pdf | relative_url | bust_file_cache }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
       <a class="chip" href="{{ s.links.scholar }}"><i class="ai ai-google-scholar"></i> Google Scholar</a>
       {% if s.links.orcid and s.links.orcid != '' %}
         <a class="chip" href="{{ s.links.orcid }}"><i class="ai ai-orcid"></i> ORCID</a>

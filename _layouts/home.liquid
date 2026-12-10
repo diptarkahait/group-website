@@ -134,7 +134,7 @@ layout: default
           <a href="{{ s.links.scholar }}"><i class="ai ai-google-scholar"></i> Google Scholar</a>
           <a href="{{ s.links.columbia_profile }}"><i class="fa-solid fa-building-columns"></i> Columbia</a>
           <a href="{{ s.links.flatiron_profile }}"><i class="fa-solid fa-atom"></i> Flatiron</a>
-          <a href="{{ s.cv_pdf | relative_url }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
+          <a href="{{ s.cv_pdf | relative_url | bust_file_cache }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
         </div>
       </div>
     </div>
