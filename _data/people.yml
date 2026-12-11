@@ -5,18 +5,18 @@
 roles:
   - key: postdoc
     title: Postdoctoral Researchers
-  - key: flatiron_fellow
-    title: Flatiron Research Fellows
-    description: >
-      Flatiron Research Fellows are independent postdoctoral scientists who are supported by the Simons
-      Foundation to work on problems of their choice at the Flatiron Institute. The Fellows listed here
-      collaborate with us on problems related to computational catalysis.
   - key: phd
     title: Graduate Students
   - key: masters
     title: Master's Students
   - key: undergrad
     title: Undergraduate Students
+  - key: flatiron_fellow
+    title: Flatiron Research Fellows
+    description: >
+      Flatiron Research Fellows are independent postdoctoral scientists who are supported by the Simons
+      Foundation to work on problems of their choice at the Flatiron Institute. The Fellows listed here
+      collaborate with us on problems related to computational catalysis.
   - key: visitor
     title: Visitors
 
@@ -51,56 +51,67 @@ members:
       profile: https://onlinelibrary.wiley.com/doi/epdf/10.1002/anie.202315385
 
   - id: kyle-bystrom
-    name: Kyle Bystrom, Ph.D.
+    name: Dr. Kyle Bystrom
     role: flatiron_fellow
     photo: kyle_bystrom.jpg
     blurb: >
-      Kyle Bystrom joined the Initiative for Computational Catalysis (ICC) as a Flatiron Research Fellow in
-      September 2024. He is interested in method and software development for electronic structure simulations,
-      with the goal of more efficiently and accurately simulating problems in chemical catalysis. He obtained
-      his Ph.D. in applied physics from Harvard University in 2024 and his B.S. in chemistry from the University
-      of California, Berkeley in 2018. He was a National Defense Science and Engineering Graduate Fellow (NDSEG)
-      from 2021-2024.
+      Dr. Kyle Bystrom is a Flatiron Research Fellow at the Initiative for Computational Catalysis. He is
+      interested in method and software development for electronic structure simulations, with the goal of more
+      efficiently and accurately simulating problems in chemical catalysis. Kyle is collaborating with Prof. Dip
+      Hait and Prof. Tim Berkelbach on resummed perturbation theories.
+
+      Kyle obtained his Ph.D. in applied physics from Harvard University in 2024 and his B.S. in chemistry from
+      the University of California, Berkeley in 2018. He was a National Defense Science and Engineering Graduate
+      Fellow (NDSEG) from 2021-2024.
     links:
       flatiron: https://www.simonsfoundation.org/people/kyle-bystrom/
 
   - id: phillip-pope
-    name: Phillip Pope, Ph.D.
+    name: Dr. Phillip Pope
     role: flatiron_fellow
     photo: phillip_pope.jpg
     blurb: >
-      Phillip Pope joined the Initiative for Computational Catalysis (ICC) as a Flatiron Research Fellow in
-      September 2025. He is interested in developing machine learning models and methods for electronic
-      structure and other applications in catalysis. He obtained his Ph.D. in computer science at the University
-      of Maryland, College Park in 2025.
+      Dr. Phillip Pope is a Flatiron Research Fellow at the Initiative for Computational Catalysis. He is
+      interested in developing machine learning models and methods for electronic structure and other
+      applications in catalysis. Phil is collaborating with Prof. Dip Hait on the development of machine
+      learning models for computational spectroscopy.
+
+      He obtained his Ph.D. in computer science at the University of Maryland, College Park in 2025.
     links:
       flatiron: https://www.simonsfoundation.org/people/phillip-pope/
 
   - id: benjamin-shi
-    name: Benjamin Shi, Ph.D.
+    name: Dr. Benjamin Shi
     role: flatiron_fellow
     photo: benjamin_shi.jpg
     blurb: >
-      Benjamin Shi joined the Initiative for Computational Catalysis (ICC) as a Flatiron Research Fellow in
-      March 2025. He is interested in applying and developing accurate electronic structure methods, aided by
-      embedding and machine-learning techniques, to problems in heterogeneous catalysis. He obtained his Ph.D.
-      in chemistry at the University of Cambridge in 2024 and an MEng in materials science at the University of
-      Oxford in 2020.
+      Dr. Benjamin Shi is a Flatiron Research Fellow at the Initiative for Computational Catalysis. He is
+      interested in applying and developing accurate electronic structure methods, aided by embedding and
+      machine-learning techniques, to problems in heterogeneous catalysis. Ben is collaborating with Dip on
+      problems at the intersection of machine learning, condensed phase systems and spectroscopy.
+
+      He obtained his Ph.D. in chemistry at the University of Cambridge in 2024 and an MEng in materials science
+      at the University of Oxford in 2020.
     links:
       flatiron: https://www.simonsfoundation.org/people/benjamin-xu-shi/
 
-  - id: otto-jonathan-fajen
-    name: Otto Jonathan Fajen, Ph.D.
+  - id: jonathan-fajen
+    name: Dr. Jonathan Fajen
     role: flatiron_fellow
     photo: otto_jonathan_fajen.jpg
     blurb: >
-      Otto Jonathan Fajen joined the ICC as a Flatiron Research Fellow in September 2026. His research interests
-      are in electronic structure theory, in particular the development of accurate and efficient methods for
-      describing excited states relevant to nonadiabatic dynamics and photocatalysis in molecules and materials.
-      He obtained his Ph.D. in chemistry from Stanford University in 2026 and prior to that his B.S. in chemistry
-      from the University of Missouri in 2021. Fajen was a Department of Energy Computational Science Graduate
-      Fellow from 2022 to 2026.
+      Dr. Jonathan Fajen is a Flatiron Research Fellow at the Initiative for Computational Catalysis. His
+      research interests are in electronic structure theory and nonadiabatic dynamics, particularly in the
+      development of accurate and efficient methods for describing excited states relevant to photocatalysis.
+      Jonathan is collaborating with Dip on methods to describe potential energy surfaces of electronic excited
+      states.
+
+      He obtained his Ph.D. in chemistry from Stanford University in 2026 and prior to that his B.S. in
+      chemistry from the University of Missouri in 2021. Jonathan was a Department of Energy Computational
+      Science Graduate Fellow from 2022 to 2026. Outside of science, Jonathan enjoys playing soccer, going to
+      the movies, and can often be found visiting the Pallas’s cats at the Prospect Park Zoo in Brooklyn.
     links:
+      cv: /assets/pdf/jonathan_fajen_cv.pdf
       flatiron: https://www.simonsfoundation.org/people/otto-jonathan-fajen/
 
   - id: haobo-ling
