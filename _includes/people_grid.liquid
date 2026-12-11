@@ -4,8 +4,9 @@
 <div class="people-list{% if is_grid %} people-list--grid{% endif %}">
   {% for person in people %}
     {%- assign person_email = person.email | default: person.links.email -%}
+    {%- assign person_primary_url = person.links.website | default: person.links.flatiron -%}
     {%- assign has_chips = false -%}
-    {%- if person.links.cv or person.links.scholar or person.links.orcid or person.links.linkedin or person.links.github or person.links.website -%}
+    {%- if person.links.cv or person.links.scholar or person.links.orcid or person.links.linkedin or person.links.github or person.links.flatiron or person.links.website -%}
       {%- assign has_chips = true -%}
     {%- endif -%}
     <div class="person-card{% if is_grid %} person-card--compact{% endif %}" id="{{ person.id }}">
@@ -31,8 +32,8 @@
           </figure>
           <div class="person-card-heading">
             <h3 class="person-card-name">
-              {%- if person.links.website -%}
-                <a href="{{ person.links.website }}">{{ person.name }}</a>
+              {%- if person_primary_url -%}
+                <a href="{{ person_primary_url }}">{{ person.name }}</a>
               {%- else -%}
                 {{ person.name }}
               {%- endif -%}
@@ -53,7 +54,10 @@
             {%- if has_chips -%}
               <div class="person-card-links">
                 {%- if person.links.cv -%}
-                  <a class="chip" href="{{ person.links.cv | relative_url }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
+                  <a class="chip" href="{{ person.links.cv | relative_url | bust_file_cache }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
+                {%- endif -%}
+                {%- if person.links.flatiron -%}
+                  <a class="chip" href="{{ person.links.flatiron }}"><i class="fa-solid fa-building-columns"></i> Flatiron Profile</a>
                 {%- endif -%}
                 {%- if person.links.scholar -%}
                   <a class="chip" href="https://scholar.google.com/citations?user={{ person.links.scholar }}"><i class="ai ai-google-scholar"></i> Scholar</a>
@@ -98,8 +102,8 @@
         </figure>
         <div class="person-card-body">
           <h3 class="person-card-name">
-            {%- if person.links.website -%}
-              <a href="{{ person.links.website }}">{{ person.name }}</a>
+            {%- if person_primary_url -%}
+              <a href="{{ person_primary_url }}">{{ person.name }}</a>
             {%- else -%}
               {{ person.name }}
             {%- endif -%}
@@ -123,7 +127,10 @@
           {%- if has_chips -%}
             <div class="person-card-links">
               {%- if person.links.cv -%}
-                <a class="chip" href="{{ person.links.cv | relative_url }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
+                <a class="chip" href="{{ person.links.cv | relative_url | bust_file_cache }}"><i class="fa-solid fa-file-pdf"></i> CV</a>
+              {%- endif -%}
+              {%- if person.links.flatiron -%}
+                <a class="chip" href="{{ person.links.flatiron }}"><i class="fa-solid fa-building-columns"></i> Flatiron Profile</a>
               {%- endif -%}
               {%- if person.links.scholar -%}
                 <a class="chip" href="https://scholar.google.com/citations?user={{ person.links.scholar }}"><i class="ai ai-google-scholar"></i> Google Scholar</a>

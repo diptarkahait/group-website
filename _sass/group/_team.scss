@@ -20,6 +20,13 @@
   }
 }
 
+.people-role-desc {
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--global-text-color-muted);
+  margin: -0.5rem 0 1.45rem;
+}
+
 .pi-feature {
   @include v.subtle-surface(v.$radius-lg);
   display: grid;
@@ -261,6 +268,11 @@
     font-size: v.$text-body;
     line-height: 1.65;
     margin-bottom: 1.05rem;
+  }
+
+  .person-card-name + .person-card-bio,
+  .person-card-name + .person-card-links {
+    margin-top: 0.5rem;
   }
 
   .person-card-links {
