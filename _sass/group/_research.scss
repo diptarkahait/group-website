@@ -87,6 +87,7 @@
       font-weight: 600;
       line-height: 1.3;
       color: var(--global-heading-color);
+      text-align: center;
       margin: 0 0 0.5rem;
       transition: color v.$transition-fast;
     }
@@ -139,7 +140,7 @@
       align-items: center;
       justify-content: center;
       font-size: 0.96rem;
-      margin-bottom: 0.9rem;
+      margin: 0 auto 0.9rem;
     }
 
     .method-card-title {
@@ -148,6 +149,7 @@
       font-weight: 700;
       line-height: 1.3;
       color: var(--global-heading-color);
+      text-align: center;
       margin: 0 0 0.55rem;
     }
 
