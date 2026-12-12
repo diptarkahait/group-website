@@ -1,0 +1,30 @@
+# Core methodological pillars rendered as three cards (not subpages)
+# on both the Home page (#research) and /research/#methods.
+
+methods:
+  - title: Wavefunction Theories
+    icon: fa-solid fa-wave-square
+    summary: >
+      Developing systematically improvable correlated wavefunction methods—including resummed perturbation
+      theories, multireference active-space approaches, and GPU-accelerated algorithms—to accurately capture
+      static and nonlocal electron correlation in open-shell, excited-state, and condensed-phase systems.
+    pub_topic: wavefunction-theory
+    pub_topic_label: Wavefunction Theory
+
+  - title: Density Functional Theory
+    icon: fa-solid fa-layer-group
+    summary: >
+      Advancing orbital-optimized DFT (OO-DFT) for challenging valence, charge-transfer, and core-level excited
+      states alongside systematic diagnostics of delocalization and self-interaction errors to design more
+      reliable density functionals for molecules and materials.
+    pub_topic: dft
+    pub_topic_label: DFT
+
+  - title: Machine Learning
+    icon: fa-solid fa-diagram-project
+    summary: >
+      Building physics-informed machine learning models for electronic structure, computational spectroscopy,
+      and interatomic potentials—bridging quantum mechanical accuracy with the efficiency needed for
+      catalysis and condensed-phase dynamics.
+    pub_topic: machine-learning
+    pub_topic_label: Machine Learning

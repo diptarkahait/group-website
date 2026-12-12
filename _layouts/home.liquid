@@ -8,7 +8,6 @@ layout: default
     <div class="container-wide">
       <div class="hero-grid">
         <div class="hero-text">
-          <div class="hero-eyebrow">{{ s.eyebrow }}</div>
           <h1 class="hero-name">{{ page.hero_title | default: s.group_name }}</h1>
           {% if page.subtitle %}
             <p class="hero-titles">{{ page.subtitle }}</p>
@@ -16,12 +15,6 @@ layout: default
           {% if page.tagline %}
             <p class="hero-lede">{{ page.tagline }}</p>
           {% endif %}
-          <div class="hero-actions">
-            <a class="btn-pill btn-pill-outline" href="{{ '/research/' | relative_url }}">Research</a>
-            <a class="btn-pill btn-pill-outline" href="{{ '/team/' | relative_url }}">Our Team</a>
-            <a class="btn-pill btn-pill-outline" href="{{ '/publications/' | relative_url }}">Publications</a>
-            <a class="btn-pill btn-pill-outline" href="{{ '/team/' | relative_url }}#join">Join Us</a>
-          </div>
         </div>
 
         {% if page.hero_image %}
@@ -38,13 +31,16 @@ layout: default
     </div>
   </section>
 
-  <!-- Research Areas -->
+  <!-- Research -->
   <section class="home-section" id="research">
     <div class="section-header">
       <h2 class="section-title"><a href="{{ '/research/' | relative_url }}">Research</a></h2>
       <a class="section-link" href="{{ '/research/' | relative_url }}">Explore all areas &rarr;</a>
     </div>
+    <h3 class="research-sub-heading">Objectives</h3>
     {% include research_grid.liquid %}
+    <h3 class="research-sub-heading research-sub-heading--methods">Methods</h3>
+    {% include research_methods.liquid %}
   </section>
 
   <!-- PI & Group Highlight -->
@@ -81,7 +77,7 @@ layout: default
           <div class="group-highlight-actions">
             <a class="btn-pill btn-pill-outline btn-pill-sm" href="{{ '/team/' | relative_url }}">Meet the Team</a>
             <a class="btn-pill btn-pill-outline btn-pill-sm" href="{{ '/cv/' | relative_url }}">Curriculum Vitae</a>
-            <a class="btn-pill btn-pill-outline btn-pill-sm" href="{{ '/team/' | relative_url }}#join">Join the Group</a>
+            <a class="btn-pill btn-pill-outline btn-pill-sm" href="{{ '/team/join/' | relative_url }}">Join the Group</a>
           </div>
         </div>
       </div>

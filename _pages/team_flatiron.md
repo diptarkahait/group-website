@@ -19,6 +19,6 @@ wide: true
   <span>
     <strong>Interested in a Flatiron Research Fellowship?</strong> Learn about the
     <a href="https://www.simonsfoundation.org/flatiron/initiative-for-computational-catalysis/">Initiative for Computational Catalysis</a>
-    or see our <a href="{{ '/team/' | relative_url }}#join">Joining the Group</a> page.
+    or see our <a href="{{ '/team/join/' | relative_url }}">Join Us</a> page.
   </span>
 </div>

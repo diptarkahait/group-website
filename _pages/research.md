@@ -14,15 +14,18 @@ wide: true
 {%- assign areas = site.research | sort: 'order' -%}
 <div class="research-jump-chips">
   {% for area in areas %}
-    <a class="chip" href="#{{ area.slug }}">{{ area.title }}</a>
+    <a class="chip" href="#{{ area.slug }}">{{ area.short_title | default: area.title }}</a>
   {% endfor %}
+  <a class="chip" href="#methods">Methods</a>
 </div>
+
+<h2 class="research-section-heading" id="objectives">Objectives</h2>
 
 {% for area in areas %}
   <section class="research-area" id="{{ area.slug }}">
     <div class="research-area-grid">
       <div class="research-area-text">
-        <h2 class="research-area-title">{{ area.title }}</h2>
+        <h3 class="research-area-title">{{ area.title }}</h3>
         <p class="research-area-summary">{{ area.summary }}</p>
         {{ area.content }}
         {% if area.pub_topic %}
@@ -44,3 +47,8 @@ wide: true
     </div>
   </section>
 {% endfor %}
+
+<section class="research-methods-section" id="methods">
+  <h2 class="research-section-heading">Methods</h2>
+  {% include research_methods.liquid %}
+</section>

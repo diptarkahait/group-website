@@ -19,7 +19,7 @@ wide: true
 <div class="join-contact-banner grad-join-note">
   <span>
     <strong>Columbia or Barnard undergraduate?</strong> Learn how to get involved on our
-    <a href="{{ '/team/' | relative_url }}#join">Joining the Group</a> page.
+    <a href="{{ '/team/join/' | relative_url }}">Join Us</a> page.
   </span>
 </div>
 {% else %}

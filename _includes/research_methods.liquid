@@ -1,0 +1,14 @@
+<div class="methods-grid">
+  {% for method in site.data.research_methods.methods %}
+    <div class="method-card">
+      <div class="method-card-icon" aria-hidden="true"><i class="{{ method.icon }}"></i></div>
+      <h3 class="method-card-title">{{ method.title }}</h3>
+      <p class="method-card-text">{{ method.summary }}</p>
+      {% if method.pub_topic %}
+        <a class="method-card-link" href="{{ '/publications/' | relative_url }}?topic={{ method.pub_topic }}">
+          {{ method.pub_topic_label }} publications &rarr;
+        </a>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>

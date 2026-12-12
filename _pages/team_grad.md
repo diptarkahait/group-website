@@ -30,7 +30,7 @@ wide: true
   <div class="join-contact-banner grad-join-note">
     <span>
       <strong>Prospective Ph.D. student?</strong> Learn how to apply or reach out on our
-      <a href="{{ '/team/' | relative_url }}#join">Joining the Group</a> page.
+      <a href="{{ '/team/join/' | relative_url }}">Join Us</a> page.
     </span>
   </div>
 {% endif %}

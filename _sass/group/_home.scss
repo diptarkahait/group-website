@@ -67,7 +67,7 @@
     margin-bottom: 1.3rem;
 
     a {
-      color: var(--global-heading-color);
+      color: var(--global-theme-color);
       font-weight: 500;
       text-decoration: none;
       text-underline-offset: 3px;
@@ -88,7 +88,7 @@
     line-height: 1.65;
     max-width: 38em;
     color: var(--global-text-color);
-    margin-bottom: 2rem;
+    margin-bottom: 0;
   }
 
   .hero-actions {

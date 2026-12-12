@@ -5,7 +5,6 @@
       <a class="navbar-brand group-brand" href="{{ '/' | relative_url }}">
         <img class="brand-logo" src="{{ '/assets/img/hait_logo.png' | relative_url }}" alt="Hait Group crest">
         <span>Hait Group</span>
-        <span class="brand-sub">· Columbia Chemistry</span>
       </a>
 
       <!-- Navbar Toggle -->
@@ -81,7 +80,7 @@
                         Flatiron Research Fellows
                       </a>
                       <div class="nav-dropdown-divider" role="separator"></div>
-                      <a role="menuitem" class="nav-dropdown-item" href="{{ '/team/' | relative_url }}#join">
+                      <a role="menuitem" class="nav-dropdown-item{% if page.url == '/team/join/' %} active{% endif %}" href="{{ '/team/join/' | relative_url }}">
                         Join Us
                       </a>
                     {% endif %}
