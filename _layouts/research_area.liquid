@@ -38,10 +38,10 @@ layout: default
   </section>
 
   {%- assign other_areas = site.research | sort: 'order' -%}
-  <nav class="research-siblings" aria-label="Other research areas">
-    <span class="research-siblings-label">Research Areas</span>
+  <nav class="research-siblings" aria-label="Other research interests">
+    <span class="research-siblings-label">Research Interests</span>
     <div class="research-jump-chips">
-      <a class="chip" href="{{ '/research/' | relative_url }}">All Areas</a>
+      <a class="chip" href="{{ '/research/' | relative_url }}">Overview</a>
       {% for area in other_areas %}
         <a class="chip{% if area.slug == page.slug %} active{% endif %}" href="{{ area.url | relative_url }}">
           {{ area.short_title | default: area.title }}

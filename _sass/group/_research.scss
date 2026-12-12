@@ -189,9 +189,13 @@
   scroll-margin-top: 84px;
 }
 
-.research-methods-section {
-  margin-top: 3.5rem;
+.research-overview-section {
+  margin-top: 2.25rem;
   scroll-margin-top: 84px;
+
+  & + & {
+    margin-top: 3rem;
+  }
 }
 
 // Research detail page (/research/) ------------------------------------------
