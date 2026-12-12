@@ -9,12 +9,24 @@ layout: default
   </nav>
 
   <section class="research-area research-area-standalone">
-    <div class="research-area-grid">
+    <header class="research-area-header">
+      <h1 class="post-title research-area-h1">{{ page.title }}</h1>
+      {% if page.summary %}
+        <p class="research-area-summary">{{ page.summary }}</p>
+      {% endif %}
+    </header>
+
+    <div class="research-area-flow">
+      {% if page.img %}
+        <figure class="research-area-figure research-area-figure--float">
+          <img src="{{ page.img | relative_url }}" alt="{{ page.title }}" data-zoomable>
+          {% if page.img_caption %}
+            <figcaption class="caption">{{ page.img_caption }}</figcaption>
+          {% endif %}
+        </figure>
+      {% endif %}
+
       <div class="research-area-text">
-        <h1 class="post-title research-area-h1">{{ page.title }}</h1>
-        {% if page.summary %}
-          <p class="research-area-summary">{{ page.summary }}</p>
-        {% endif %}
         {{ content }}
         {% if page.pub_topic %}
           <p class="research-area-cta">
@@ -24,16 +36,6 @@ layout: default
           </p>
         {% endif %}
       </div>
-      {% if page.img %}
-        <div class="research-area-side">
-          <figure class="research-area-figure">
-            <img src="{{ page.img | relative_url }}" alt="{{ page.title }}" data-zoomable>
-            {% if page.img_caption %}
-              <figcaption class="caption">{{ page.img_caption }}</figcaption>
-            {% endif %}
-          </figure>
-        </div>
-      {% endif %}
     </div>
   </section>
 
