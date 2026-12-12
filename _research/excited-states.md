@@ -5,7 +5,7 @@ slug: excited-states
 order: 1
 img: /assets/img/research/excited_states.png
 img_caption: Excited-state potential energy surfaces and nonadiabatic relaxation through a conical intersection.
-summary: Developing electronic structure methods for excited state dynamics, conical intersections, charge transfer and core-level spectroscopy.
+summary: Developing electronic structure methods for excited state dynamics, conical intersections, charge-transfer, and core-level spectroscopy.
 pub_topic: excited-states
 pub_topic_label: Excited States
 ---
