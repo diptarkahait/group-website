@@ -8,7 +8,7 @@ wide: true
 ---
 
 <p class="research-intro">
-  We are a theoretical and computational research group applying quantum mechanics to study chemical phenomena at the level of individual atoms. Our work combines novel electronic structure method development with mechanistic studies that uncover general design principles for better catalysts, next-generation lighting devices, and novel materials. We frequently collaborate with experimental groups to solve complex chemical problems together.
+  We are a theoretical and computational research group applying quantum mechanics to study chemical phenomena at the level of individual atoms. Our work combines novel electronic structure method and algorithm development with mechanistic studies that seek to uncover general design principles for better catalysts, next-generation lighting devices, and other novel materials. We frequently collaborate with experimental groups to solve complex chemical problems together.
 </p>
 
 <section class="research-overview-section" id="interests">
