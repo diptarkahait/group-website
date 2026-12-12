@@ -1,6 +1,6 @@
 ---
-title: Computational Photocatalyst Design
-short_title: Photocatalysis
+title: Computational Photocatalysis
+short_title: Computational Photocatalysis
 slug: photocatalysis
 order: 2
 img: /assets/img/research/photocatalysis.png

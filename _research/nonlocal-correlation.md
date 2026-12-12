@@ -1,11 +1,11 @@
 ---
-title: Efficiently Modeling Nonlocal Correlation
+title: Nonlocal Correlation
 short_title: Nonlocal Correlation
 slug: nonlocal-correlation
 order: 3
 img: /assets/img/research/nonlocal_correlation.png
 img_caption: Bridging the efficiency of semi-local DFT with the nonlocal correlation physics of correlated wavefunction theory.
-summary: Integrating nonlocal electron correlation models into DFT for accurate condensed-phase bandgaps, transition metals, and open-shell chemistry.
+summary: Integrating nonlocal electron correlation models into efficient theories for accurate condensed phase simulation, transition metal chemistry and catalysis.
 pub_topic: wavefunction-theory
 pub_topic_label: Wavefunction Theory
 ---

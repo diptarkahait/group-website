@@ -1,11 +1,11 @@
 ---
-title: Simulating Electronic Excited States
-short_title: Excited States
+title: Electronic Excitations
+short_title: Electronic Excitations
 slug: excited-states
 order: 1
 img: /assets/img/research/excited_states.png
 img_caption: Excited-state potential energy surfaces and nonadiabatic relaxation through a conical intersection.
-summary: Developing accurate, efficient electronic structure methods for excited-state dynamics, conical intersections, and core-level spectroscopy.
+summary: Developing accurate, efficient electronic structure methods for excited state dynamics, conical intersections, charge transfer and core-level spectroscopy.
 pub_topic: excited-states
 pub_topic_label: Excited States
 ---
